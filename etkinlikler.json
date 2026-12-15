@@ -10,14 +10,14 @@
     "fotoNotu": ""
   },
   {
-    "id": "hemreylik-gunu-2026",
-    "baslik": "Həmrəylik Günü akşamı",
+    "id": "hemreylik-gunu-bogaz-turu",
+    "baslik": "Həmrəylik Günü Boğaz Turu",
     "etiket": "MİLLİ GÜN",
-    "tarih": "2026-12-31T19:00:00+03:00",
-    "yer": "Kadıköy",
+    "tarih": "2026-12-26T20:00:00+03:00",
+    "yer": "Kabataş İskelesi",
     "foto": "img/etkinlik-hemreylik.jpg",
-    "fotoAciklama": "Tarihi kapı önünde grup fotoğrafı",
-    "fotoNotu": "Fotoğraf: Ekim 2026 buluşmamızdan"
+    "fotoAciklama": "Işıklı tekne Boğaz’da",
+    "fotoNotu": ""
   },
   {
     "id": "gozlem-gecesi-2027",
@@ -25,7 +25,7 @@
     "etiket": "AKADEMİK",
     "tarih": "2027-01-17T20:00:00+03:00",
     "yer": "İÜ Gözlemevi",
-    "foto": "img/etkinlik-gozlem.jpg",
+    "foto": "",
     "fotoAciklama": "Gözlemevinde teleskop",
     "fotoNotu": ""
   }
