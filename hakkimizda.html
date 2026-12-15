@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hakkımızda · Azərbaycan Öğrenci Cemiyeti</title>
+  <meta name="description" content="Azərbaycan Öğrenci Cemiyeti: İstanbul'da okuyan Azerbaycanlı öğrencileri kültür, dayanışma ve dostlukla buluşturan öğrenci topluluğu. Misyonumuz, değerlerimiz ve hikayemiz.">
+  <meta name="theme-color" content="#6E1423">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hakkımızda · Azərbaycan Öğrenci Cemiyeti">
+  <meta property="og:description" content="Bir öğrenci topluluğundan fazlası.">
+  <meta property="og:image" content="img/hero.jpg">
+  <meta property="og:locale" content="tr_TR">
+
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <!-- ============ ÜST MENÜ ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="logo-link">
+        <img class="logo" src="img/logo.png" alt="" width="51" height="52">
+        <span class="logo-text">Azərbaycan<br>Öğrenci Cemiyeti</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <div class="dropdown">
+          <button type="button" class="nav-item dropdown-toggle is-active" aria-expanded="false" aria-controls="menu-hakkimizda">
+            Hakkımızda
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu" id="menu-hakkimizda" hidden>
+            <a href="hakkimizda.html" aria-current="page">Cemiyetimiz</a>
+            <a href="yonetim-kurulu.html">Yönetim kurulu</a>
+          </div>
+        </div>
+        <a class="nav-item" href="etkinlikler.html">Etkinlikler</a>
+        <a class="nav-item" href="haberler.html">Haberler</a>
+        <a class="nav-item" href="rehber.html">Rehber</a>
+        <a class="nav-item" href="iletisim.html">İletişim</a>
+      </nav>
+
+      <a class="btn btn-red header-cta" href="#" data-uye-formu>Aramıza katıl</a>
+
+      <button type="button" class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobil-menu" hidden>
+    <div class="mobile-backdrop" data-menu-close></div>
+    <nav class="mobile-panel" aria-label="Telefon menüsü">
+      <button type="button" class="menu-close" aria-label="Menüyü kapat" data-menu-close>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button type="button" class="mobile-link mobile-sub-toggle" aria-expanded="false" aria-controls="mobil-alt">
+        Hakkımızda
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-sub" id="mobil-alt" hidden>
+        <a href="hakkimizda.html" aria-current="page">Cemiyetimiz</a>
+        <a href="yonetim-kurulu.html">Yönetim kurulu</a>
+      </div>
+      <a class="mobile-link" href="etkinlikler.html">Etkinlikler</a>
+      <a class="mobile-link" href="haberler.html">Haberler</a>
+      <a class="mobile-link" href="rehber.html">Rehber</a>
+      <a class="mobile-link" href="iletisim.html">İletişim</a>
+      <a class="btn btn-red mobile-cta" href="#" data-uye-formu>Aramıza katıl</a>
+      <div class="mobile-contact">
+        azerbaycanogrencicemiyeti@gmail.com<br>
+        Instagram · @iu_azerbaycan
+      </div>
+    </nav>
+  </div>
+
+  <main id="icerik">
+
+    <!-- ============ AÇILIŞ ============ -->
+    <section class="container about-hero">
+      <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <span>Hakkımızda</span></nav>
+      <div class="about-hero-row">
+        <div class="about-hero-title">
+          <p class="eyebrow">HAKKIMIZDA</p>
+          <h1>Bir öğrenci topluluğundan <em>fazlası.</em></h1>
+        </div>
+        <p class="about-hero-lead">İstanbul'da okuyan Azerbaycanlı öğrencileri kültür, dayanışma ve dostlukla bir araya getiriyoruz.</p>
+      </div>
+      <div class="mosaic">
+        <figure class="m1">
+          <img src="img/hero.jpg" alt="Beyazıt kapısı önünde bayraklarla cemiyet üyeleri" style="object-position: 50% 60%">
+          <figcaption class="photo-tag">Beyazıt · Kulüpler Günü, Mayıs 2026</figcaption>
+        </figure>
+        <figure>
+          <img src="img/haber-kho.jpg" alt="Kara Harp Okulu mezuniyetinde üyelerimiz" loading="lazy" style="object-position: 50% 40%">
+        </figure>
+        <figure>
+          <img src="img/haber-capitol.jpg" alt="Başkanımız Rüfət Əlizadə Capitol Hill'de" loading="lazy" style="object-position: 50% 45%">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ BİZ KİMİZ ============ -->
+    <section class="container who">
+      <div class="who-title">
+        <div class="who-bar" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">BİZ KİMİZ</p>
+          <h2>İstanbul'da <em>ortak bir ev.</em></h2>
+        </div>
+      </div>
+      <div class="who-body">
+        <p class="who-lead">Azərbaycan Öğrenci Cemiyeti, İstanbul Üniversitesi'nde bir öğrenci topluluğu olarak doğdu ve bugün İstanbul'un farklı üniversitelerinde okuyan Azerbaycanlı öğrencileri tek çatı altında buluşturuyor.</p>
+        <p class="who-text">Gönüllü öğrencilerden oluşan ekibimizle iki kardeş ülke arasındaki köklü bağı gençlerin enerjisiyle geleceğe taşıyoruz. Bizim için cemiyet yalnızca bir buluşma yeri değil:</p>
+        <div class="pillars">
+          <div class="pillar"><h3>Dayanışma ağı</h3><p>Yeni gelen öğrencilere ilk günden yol gösteren bir topluluk.</p></div>
+          <div class="pillar"><h3>Network</h3><p>Kariyer yolculuğunda öğrencileri ve mezunları buluşturan bir çevre.</p></div>
+          <div class="pillar"><h3>Kültür köprüsü</h3><p>Azerbaycan'ın dilini, kültürünü ve tarihini Türkiye'de tanıtan bir ses.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MİSYON / VİZYON ============ -->
+    <section class="band-bej mission">
+      <div class="hali-serit" aria-hidden="true"></div>
+      <div class="container mission-grid">
+        <div class="mission-card">
+          <p class="eyebrow">MİSYONUMUZ</p>
+          <p class="mission-text">İstanbul'da okuyan Azerbaycanlı öğrencilerin akademik, sosyal ve profesyonel gelişimine rehberlik etmek; Azerbaycan'ın kültürünü, dilini ve tarihini tanıtan etkinlikler ve projeler üretmek; öğrenciler ve üniversiteler arasında güçlü bir dayanışma ağı kurmak.</p>
+        </div>
+        <div class="mission-card mission-card-bordo">
+          <p class="eyebrow eyebrow-light">VİZYONUMUZ</p>
+          <p class="mission-text">İstanbul'a okumaya gelen her Azerbaycanlı öğrencinin ilk başvurduğu ve kendini evinde hissettiği topluluk; Azerbaycan kültürünü genç ve güvenilir bir sesle tanıtan <em>bir köprü</em> olmak.</p>
+        </div>
+      </div>
+      <div class="hali-serit" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ DEĞERLER ============ -->
+    <section class="container section values">
+      <p class="eyebrow">DEĞERLERİMİZ</p>
+      <h2 class="section-title">Bizi bir arada <em>tutan şeyler</em></h2>
+      <div class="values-grid">
+        <div class="value"><span class="value-num">01</span><h3>Dayanışma</h3><p>Kimse yalnız değil; ilk günden son sınava kadar birbirimize destek oluruz.</p></div>
+        <div class="value"><span class="value-num">02</span><h3>Kültür</h3><p>Dilimizi, tarihimizi ve geleneklerimizi gururla yaşatır, paylaşırız.</p></div>
+        <div class="value"><span class="value-num">03</span><h3>Köprü olmak</h3><p>İki ülkenin gençleri arasında anlayış ve dostluk kurarız.</p></div>
+        <div class="value"><span class="value-num">04</span><h3>Açıklık</h3><p>Her üniversiteden, her bölümden öğrenciye kapımız açık.</p></div>
+        <div class="value"><span class="value-num">05</span><h3>Gönüllülük</h3><p>Her işi öğrenciler olarak, gönüllü emekle yaparız.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ NE YAPIYORUZ ============ -->
+    <section class="container section work">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">NE YAPIYORUZ</p>
+          <h2 class="section-title">Dört alanda <em>çalışıyoruz</em></h2>
+        </div>
+        <a class="link-arrow" href="etkinlikler.html">Etkinliklerimize bak →</a>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+          <h3>Rehberlik</h3>
+          <p>Yeni gelenler için tanışma buluşmaları; ikamet, burs ve denklik gibi konularda yol gösterme.</p>
+        </div>
+        <div class="work-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.5-2.5 1.5-3.5C10 9 11 6 12 3z"/><path d="M5 21h14"/></svg>
+          <h3>Kültür elçiliği</h3>
+          <p>Nevruz, milli günler ve kültür günleriyle Azerbaycan'ın müziğini, mutfağını ve dilini tanıtma.</p>
+        </div>
+        <div class="work-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>
+          <h3>Akademik ve kariyer</h3>
+          <p>Webinarlar, söyleşiler; mezunlar ve profesyonellerle buluşmalar.</p>
+        </div>
+        <div class="work-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5"/></svg>
+          <h3>İş birliği</h3>
+          <p>Üniversite toplulukları, YTB, ASAP, TADEF ve derneklerle ortak çalışmalar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HİKAYEMİZ ============ -->
+    <!-- Kuruluş yılı ve kurucu eş başkanların adları gelince "Başlangıç" maddesine eklenecek. -->
+    <section class="story">
+      <div class="container story-inner">
+        <div class="story-side">
+          <p class="eyebrow">HİKAYEMİZ</p>
+          <h2 class="section-title">Bir kampüsten <em>İstanbul'a</em></h2>
+          <figure class="story-photo">
+            <img src="img/haber-tesekkur.jpg" alt="Türk Dili Ailesi Günü'nde teşekkür belgesi alan üyelerimiz" loading="lazy">
+            <figcaption>Türk Dili Ailesi Günü'nde görev alan üyelerimiz, Aralık 2025</figcaption>
+          </figure>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="tl-year">BAŞLANGIÇ</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div><h3>Kuruluş</h3><p>İstanbul Üniversitesi'nde, üç eş başkanın öncülüğünde bir öğrenci topluluğu olarak kurulduk.</p></div>
+          </li>
+          <li>
+            <span class="tl-year">ARALIK 2025</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div><h3>İlk kez kampüsün dışında</h3><p>Marmara Üniversitesi'nde Türk Dili Ailesi Günü'nü düzenledik; farklı üniversitelerle ortak çalışmanın ilk büyük adımı.</p></div>
+          </li>
+          <li>
+            <span class="tl-year">MART 2026</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div><h3>En büyük etkinliğimiz</h3><p>İstanbul Üniversitesi'nde düzenlediğimiz Türk Dünyası Kültür Günü, Türk dünyasının farklı topluluklarını tek sahnede buluşturdu.</p></div>
+          </li>
+          <li>
+            <span class="tl-year">2026</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div><h3>Yeni ad, yeni yapı</h3><p>Üyelerimizin artık farklı üniversitelerden gelmesiyle adımızı Azərbaycan Öğrenci Cemiyeti olarak güncelledik ve tek başkanlık modeline geçtik.</p></div>
+          </li>
+          <li>
+            <span class="tl-year">2026-27</span>
+            <span class="tl-dot tl-dot-now" aria-hidden="true"></span>
+            <div><h3>Bugün</h3><p>11 kişilik yönetim kurulu ve 6 çalışma birimiyle İstanbul'daki Azerbaycanlı öğrencilerin ortak evi olmaya devam ediyoruz.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ÇAĞRI ============ -->
+    <section class="band-bordo">
+      <div class="container cta-band">
+        <div>
+          <h2>Sen de <em>aramıza katıl</em></h2>
+          <p>Hangi üniversitede, hangi bölümde okursan oku; İstanbul'daysan bu cemiyet senin de evin.</p>
+        </div>
+        <div class="cta-buttons">
+          <a class="btn btn-bej btn-lg" href="#" data-uye-formu>Aramıza katıl</a>
+          <a class="btn btn-outline-light btn-lg" href="etkinlikler.html">Etkinliklere bak</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ALT BİLGİ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-logo"><img src="img/logo.png" alt="" width="47" height="48" loading="lazy"><span class="logo-text">Azərbaycan<br>Öğrenci Cemiyeti</span></div>
+        <p>İstanbul'da okuyan Azerbaycanlı öğrencilerin cemiyeti.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">SAYFALAR</p>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="etkinlikler.html">Etkinlikler</a>
+        <a href="haberler.html">Haberler</a>
+        <a href="rehber.html">Rehber</a>
+        <a href="#" data-uye-formu>Aramıza katıl</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">İLETİŞİM</p>
+        <a href="mailto:azerbaycanogrencicemiyeti@gmail.com">azerbaycanogrencicemiyeti@gmail.com</a>
+        <a href="https://www.instagram.com/iu_azerbaycan/" rel="noopener" target="_blank">Instagram · @iu_azerbaycan</a>
+        <a href="https://www.linkedin.com/company/azerbaycan-%C3%B6%C4%9Frenci-cemiyeti/" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © <span id="yil">2026</span> Azərbaycan Öğrenci Cemiyeti · <a href="kvkk.html">KVKK ve gizlilik</a>
+    </div>
+    <div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+  </footer>
+</body>
+</html>
