@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azərbaycan Öğrenci Cemiyeti · İstanbul</title>
+  <meta name="description" content="İstanbul'un farklı üniversitelerinde okuyan Azerbaycanlı öğrencilerin cemiyeti. Etkinlikler, rehberlik, kültür ve dayanışma.">
+  <meta name="theme-color" content="#6E1423">
+
+  <!-- Sosyal medyada paylaşılınca görünen önizleme -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Azərbaycan Öğrenci Cemiyeti">
+  <meta property="og:description" content="İstanbul'daki Azerbaycanlı öğrencilerin ortak evi.">
+  <meta property="og:image" content="/img/hero.jpg">
+  <meta property="og:locale" content="tr_TR">
+
+  <link rel="icon" href="/img/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <!-- ============ ÜST MENÜ ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo-link">
+        <img class="logo" src="/img/logo.png" alt="Azərbaycan Öğrenci Cemiyeti" width="160" height="52">
+      </a>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <div class="dropdown">
+          <button type="button" class="nav-item dropdown-toggle" aria-expanded="false" aria-controls="menu-hakkimizda">
+            Hakkımızda
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu" id="menu-hakkimizda" hidden>
+            <a href="/hakkimizda.html">Cemiyetimiz</a>
+            <a href="/yonetim-kurulu.html">Yönetim kurulu</a>
+          </div>
+        </div>
+        <a class="nav-item" href="/etkinlikler.html">Etkinlikler</a>
+        <a class="nav-item" href="/haberler.html">Haberler</a>
+        <a class="nav-item" href="/rehber.html">Rehber</a>
+        <a class="nav-item" href="/iletisim.html">İletişim</a>
+      </nav>
+
+      <a class="btn btn-red header-cta" href="#" data-uye-formu>Aramıza katıl</a>
+
+      <button type="button" class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Telefon menüsü (sağdan açılır) -->
+  <div class="mobile-menu" id="mobil-menu" hidden>
+    <div class="mobile-backdrop" data-menu-close></div>
+    <nav class="mobile-panel" aria-label="Telefon menüsü">
+      <button type="button" class="menu-close" aria-label="Menüyü kapat" data-menu-close>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button type="button" class="mobile-link mobile-sub-toggle" aria-expanded="false" aria-controls="mobil-alt">
+        Hakkımızda
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-sub" id="mobil-alt" hidden>
+        <a href="/hakkimizda.html">Cemiyetimiz</a>
+        <a href="/yonetim-kurulu.html">Yönetim kurulu</a>
+      </div>
+      <a class="mobile-link" href="/etkinlikler.html">Etkinlikler</a>
+      <a class="mobile-link" href="/haberler.html">Haberler</a>
+      <a class="mobile-link" href="/rehber.html">Rehber</a>
+      <a class="mobile-link" href="/iletisim.html">İletişim</a>
+      <a class="btn btn-red mobile-cta" href="#" data-uye-formu>Aramıza katıl</a>
+      <div class="mobile-contact">
+        azerbaycanogrencicemiyeti@gmail.com<br>
+        Instagram · @iu_azerbaycan
+      </div>
+    </nav>
+  </div>
+
+  <main id="icerik">
+
+    <!-- ============ AÇILIŞ ============ -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">İSTANBUL · ÖĞRENCİ CEMİYETİ</p>
+        <h1>İstanbul'daki Azerbaycanlı öğrencilerin <em>ortak evi.</em></h1>
+        <p class="hero-lead">Oryantasyondan Nevruz'a: farklı üniversitelerden öğrencileri buluşturan kültür, dayanışma ve kariyer ağı.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-red btn-lg" href="#" data-uye-formu>Aramıza katıl</a>
+          <a class="btn btn-outline btn-lg" href="/etkinlikler.html">Etkinliklere bak</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <picture>
+          <source media="(max-width: 599px)" srcset="/img/hero-dikey.jpg">
+          <img src="/img/hero.jpg" alt="Beyazıt kapısı önünde bayraklarla cemiyet üyeleri" width="1200" height="900" fetchpriority="high">
+        </picture>
+        <figcaption class="photo-tag">Beyazıt · Kulüpler Günü, Mayıs 2026</figcaption>
+      </figure>
+    </section>
+
+    <div class="hali-serit" aria-hidden="true"></div>
+
+    <!-- ============ BİZ KİMİZ ============ -->
+    <section class="band-bej">
+      <div class="container about">
+        <h2>Biz <em>kimiz?</em></h2>
+        <div>
+          <p class="about-text">İstanbul Üniversitesi'nde başlayan topluluğumuz bugün İstanbul'un farklı üniversitelerinde okuyan Azerbaycanlı öğrencileri tek çatı altında buluşturuyor. Yeni gelenlere rehberlik ediyor, kültürümüzü yaşatıyor, iki kardeş ülke arasındaki bağı gençlerle geleceğe taşıyoruz.</p>
+          <a class="link-arrow" href="/hakkimizda.html">Devamını oku →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RAKAMLAR ============ -->
+    <!-- DİKKAT: 350+, 12 ve 40+ taslak rakamlar. Başkandan gerçeklerini alıp burada değiştir. -->
+    <section class="container stats" aria-label="Rakamlarla cemiyet">
+      <div class="stat"><span class="stat-num">350+</span><span class="stat-label">üye</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">üniversite</span></div>
+      <div class="stat"><span class="stat-num">40+</span><span class="stat-label">etkinlik</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">çalışma birimi</span></div>
+    </section>
+
+    <!-- ============ YAKLAŞAN ETKİNLİKLER ============ -->
+    <!-- Kartlar /data/etkinlikler.json dosyasından otomatik gelir.
+         Tarihi geçen etkinlik kendiliğinden düşer; en yakın 3 tanesi gösterilir. -->
+    <section class="container section">
+      <div class="section-head">
+        <h2>Yaklaşan <em>etkinlikler</em></h2>
+        <a class="link-arrow" href="/etkinlikler.html">Tüm etkinlikler →</a>
+      </div>
+      <div class="card-grid" id="etkinlik-listesi">
+        <p class="empty-note">Etkinlikler yükleniyor…</p>
+      </div>
+      <noscript><p class="empty-note">Etkinlikleri görmek için <a href="/etkinlikler.html">etkinlikler sayfasına</a> gidin.</p></noscript>
+    </section>
+
+    <!-- ============ SON HABERLER ============ -->
+    <section class="band-bej">
+      <div class="container section">
+        <div class="section-head">
+          <h2>Son <em>haberler</em></h2>
+          <a class="link-arrow" href="/haberler.html">Tüm haberler →</a>
+        </div>
+        <div class="card-grid">
+          <a class="news-card" href="/haberler.html#kara-harp-okulu">
+            <img src="/img/haber-kho.jpg" alt="Kara Harp Okulu mezunu dört üye üniforma ve takım elbiseyle" width="800" height="600" loading="lazy" style="object-position: 50% 30%">
+            <p class="news-meta"><span class="news-tag">GURUR</span><span>30 Ağustos 2026</span></p>
+            <h3>Kara Harp Okulu mezunlarımız</h3>
+            <p>Zafer Bayramı'nda 5 üyemiz Milli Savunma Üniversitesi Kara Harp Okulu'ndan mezun oldu.</p>
+          </a>
+          <a class="news-card" href="/haberler.html#capitol-hill">
+            <img src="/img/haber-capitol.jpg" alt="Rüfət Əlizadə Capitol Hill'de" width="800" height="600" loading="lazy" style="object-position: 50% 25%">
+            <p class="news-meta"><span class="news-tag">GURUR</span><span>Kasım 2026</span></p>
+            <h3>Başkanımız Capitol Hill'de</h3>
+            <p>Morehead-Cain Global Fellows programına seçilen Rüfət Əlizadə, Capitol Hill ve BM New York'ta Azerbaycan'ı temsil etti.</p>
+          </a>
+          <a class="news-card" href="/haberler.html#tesekkur-belgesi">
+            <img src="/img/haber-tesekkur.jpg" alt="Teşekkür belgesi alan üç yönetim kurulu üyesi" width="800" height="600" loading="lazy" style="object-position: 50% 35%">
+            <p class="news-meta"><span class="news-tag">HABER</span><span>15 Aralık 2025</span></p>
+            <h3>Üyelerimize teşekkür belgesi</h3>
+            <p>Dünya Türk Dili Ailesi Günü'nde görev alan üyelerimiz Gençlik ve Spor Bakanlığı tarafından ödüllendirildi.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ E-BÜLTEN ============ -->
+    <section class="band-bordo">
+      <div class="container newsletter">
+        <div class="newsletter-text">
+          <p class="eyebrow eyebrow-light">E-BÜLTEN</p>
+          <h2>Cemiyet <em>Bülteni</em></h2>
+          <p>Ayda bir e-posta: yaklaşan etkinlikler, burs ve ikamet duyuruları. Spam yok.</p>
+        </div>
+        <form class="newsletter-form" id="bulten-formu" novalidate>
+          <label for="eposta">E-posta adresin</label>
+          <div class="newsletter-row">
+            <input id="eposta" name="eposta" type="email" placeholder="ad@ornek.com" autocomplete="email" required>
+            <button type="submit" class="btn btn-bej">Abone ol</button>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="kvkk" required>
+            <span><a href="/kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, e-posta almayı kabul ediyorum.</span>
+          </label>
+          <p class="form-message" id="bulten-mesaj" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ALT BİLGİ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <img src="/img/logo.png" alt="Azərbaycan Öğrenci Cemiyeti" width="148" height="48" loading="lazy">
+        <p>İstanbul'da okuyan Azerbaycanlı öğrencilerin cemiyeti.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">SAYFALAR</p>
+        <a href="/hakkimizda.html">Hakkımızda</a>
+        <a href="/etkinlikler.html">Etkinlikler</a>
+        <a href="/haberler.html">Haberler</a>
+        <a href="/rehber.html">Rehber</a>
+        <a href="#" data-uye-formu>Aramıza katıl</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">İLETİŞİM</p>
+        <a href="mailto:azerbaycanogrencicemiyeti@gmail.com">azerbaycanogrencicemiyeti@gmail.com</a>
+        <a href="https://www.instagram.com/iu_azerbaycan/" rel="noopener" target="_blank">Instagram · @iu_azerbaycan</a>
+        <a href="#" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © <span id="yil">2026</span> Azərbaycan Öğrenci Cemiyeti · <a href="/kvkk.html">KVKK ve gizlilik</a>
+    </div>
+    <div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+  </footer>
+</body>
+</html>

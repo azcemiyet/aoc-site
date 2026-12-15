@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tanisma-2026",
+    "baslik": "Tanışma toplantısı",
+    "etiket": "BULUŞMA",
+    "tarih": "2026-12-13T15:00:00+03:00",
+    "yer": "Nevada Coffee Vezneciler",
+    "foto": "/img/etkinlik-tanisma.jpg",
+    "fotoAciklama": "Geçen yılki tanışma toplantısından",
+    "fotoNotu": ""
+  },
+  {
+    "id": "hemreylik-gunu-2026",
+    "baslik": "Həmrəylik Günü akşamı",
+    "etiket": "MİLLİ GÜN",
+    "tarih": "2026-12-31T19:00:00+03:00",
+    "yer": "Kadıköy",
+    "foto": "/img/etkinlik-hemreylik.jpg",
+    "fotoAciklama": "Tarihi kapı önünde grup fotoğrafı",
+    "fotoNotu": "Fotoğraf: Ekim 2026 buluşmamızdan"
+  },
+  {
+    "id": "gozlem-gecesi-2027",
+    "baslik": "Gözlem gecesi",
+    "etiket": "AKADEMİK",
+    "tarih": "2027-01-17T20:00:00+03:00",
+    "yer": "İÜ Gözlemevi",
+    "foto": "/img/etkinlik-gozlem.jpg",
+    "fotoAciklama": "Gözlemevinde teleskop",
+    "fotoNotu": ""
+  }
+]
