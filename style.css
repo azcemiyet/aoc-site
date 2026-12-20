@@ -460,6 +460,12 @@ body.menu-acik { overflow: hidden; }
   .board-stats { gap: 16px 32px; }
 }
 
+/* 404 */
+.notfound { padding-top: 96px; padding-bottom: 120px; max-width: 760px; }
+.notfound-code { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(80px, 12vw, 140px); line-height: 1; color: var(--kirmizi); }
+.notfound h1 { margin-top: 12px; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.05; }
+.notfound-text { margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: var(--gri); max-width: 560px; }
+
 /* ---------- Tablet ve telefon ---------- */
 @media (max-width: 1024px) {
   .main-nav, .header-cta { display: none; }
