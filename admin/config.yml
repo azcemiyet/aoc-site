@@ -61,8 +61,11 @@ collections:
                 label_singular: "Fotoğraf"
                 widget: list
                 required: false
-                hint: "Etkinlik sayfasında yazının altında galeri olarak görünür. İstediğin kadar ekleyebilirsin."
-                field: { name: foto, label: "Fotoğraf", widget: image }
+                hint: "Etkinlik sayfasında yazının altında galeri olarak görünür. Sırayı değiştirmek için fotoğrafı tutup sürükle ya da ↑ ↓ oklarını kullan."
+                summary: "{{fields.aciklama}}"
+                fields:
+                  - { name: foto, label: "Fotoğraf", widget: image }
+                  - { name: aciklama, label: "Fotoğraf altı yazısı", widget: string, required: false, hint: "Kısa olsun, ör. 'Mafya oyunumuzdan'" }
               - { name: kayitLinki, label: "Kayıt formu linki", widget: string, required: false, hint: "Google Form vb. Boş bırakılırsa 'Kayıt ol' butonu çıkmaz." }
 
   - name: haberler
@@ -112,4 +115,8 @@ collections:
                 label_singular: "Fotoğraf"
                 widget: list
                 required: false
-                field: { name: foto, label: "Fotoğraf", widget: image }
+                hint: "Haber sayfasında metnin altında galeri olarak görünür. Sırayı değiştirmek için fotoğrafı tutup sürükle ya da ↑ ↓ oklarını kullan."
+                summary: "{{fields.aciklama}}"
+                fields:
+                  - { name: foto, label: "Fotoğraf", widget: image }
+                  - { name: aciklama, label: "Fotoğraf altı yazısı", widget: string, required: false, hint: "Kısa olsun, ör. 'Yönetim kurulu ekibimiz'" }
