@@ -9,7 +9,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Tanışlıq görüşü",
+        "yer": "Nebula Cafe Restaurant",
+        "aciklama": "Tədris ilinin ilk görüşü.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Gözlem gecesi",
@@ -20,7 +28,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Müşahidə gecəsi",
+        "yer": "İÜ Elmlər Fakültəsi, Astronomiya və Kosmik Elmlər kafedrası",
+        "aciklama": "Teleskopla səma müşahidəsi.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Ayasofya gezisi",
@@ -31,7 +47,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Ayasofya gəzintisi",
+        "yer": "Ayasofya məscidi",
+        "aciklama": "Bələdçi müşayiəti ilə pulsuz tələbə gəzintisi.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Türk Dili Ailesi Günü",
@@ -42,7 +66,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Türk Dil Ailəsi Günü",
+        "yer": "Marmara Universiteti Göztəpə kampusu, Genç Ofis",
+        "aciklama": "Açılış nitqləri, tanıtım təqdimatı və səhnə çıxışları.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Fransa'da Eğitim Fırsatları (webinar)",
@@ -53,7 +85,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Fransada təhsil imkanları (vebinar)",
+        "yer": "Zoom",
+        "aciklama": "Məruzəçi: Arzu Eyyubova (İÜ məzunu, Université Bordeaux Montaigne).",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Rumeli Hisarı gezisi",
@@ -64,7 +104,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Rumeli Hisarı gəzintisi",
+        "yer": "Rumeli Hisarı",
+        "aciklama": "",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "İftar gecesi",
@@ -75,7 +123,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "İftar gecəsi",
+        "yer": "Merhaba Beynəlxalq Tələbə və Tədqiqat Dərnəyi",
+        "aciklama": "",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "İftar gecesi",
@@ -86,7 +142,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "İftar gecəsi",
+        "yer": "Avrasya Bir Vəqfi",
+        "aciklama": "",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Türk Dünyası Kültür Günü",
@@ -97,7 +161,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Türk Dünyası Mədəniyyət Günü",
+        "yer": "İÜ Ord. Prof. Dr. Cemil Bilsel konfrans zalı",
+        "aciklama": "İÜ Beynəlxalq Tələbələr Klubu ilə birgə; Türk dünyasının müxtəlif icmaları bir səhnədə.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Nevruz kutlamasında Azerbaycan standı",
@@ -108,7 +180,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Novruz bayramında Azərbaycan stendi",
+        "yer": "İÜ Bəyazıt əsas kampusunun bağı",
+        "aciklama": "İÜ-nin Novruz şənliyində Azərbaycan stendimiz; rektor stendimizi ziyarət etdi.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Bahar pikniği",
@@ -119,7 +199,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Bahar pikniki",
+        "yer": "Belqrad meşəsi",
+        "aciklama": "",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Tanışma toplantısı",
@@ -130,7 +218,15 @@
       "foto": "",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "kayitLinki": ""
+      "galeri": [],
+      "kayitLinki": "",
+      "az": {
+        "baslik": "Tanışlıq görüşü",
+        "yer": "Nevada Coffee, Vezneciler",
+        "aciklama": "Yeni tədris ilinin hər kəsə açıq tanışlıq görüşü.",
+        "fotoAciklama": "",
+        "fotoNotu": ""
+      }
     },
     {
       "baslik": "Həmrəylik Günü Boğaz Turu",
@@ -141,7 +237,15 @@
       "foto": "/img/etkinlik/hemreylik-bayram-gecesi-logolu.png",
       "fotoAciklama": "Boğaz'da ışıklı tekne",
       "fotoNotu": "",
-      "kayitLinki": "https://forms.gle/UgkMMbzUxEedsvJ99"
+      "galeri": [],
+      "kayitLinki": "https://forms.gle/UgkMMbzUxEedsvJ99",
+      "az": {
+        "baslik": "Həmrəylik Günü Boğaz turu",
+        "yer": "Kabataş iskələsi",
+        "aciklama": "**Azerbaycan Öğrenci Cemiyeti** və **Türkiyə Azərbaycan Dərnəkləri Federasiyası (TADEF)** əməkdaşlığı ilə Dünya Azərbaycanlılarının Həmrəyliyi Günü və Yeni il münasibətilə tələbələr üçün xüsusi **Boğaz turu**nda bir araya gəlirik.\n\nAxşam yeməyi ilə yanaşı səhnə və əyləncə proqramı, musiqi və İstanbul Boğazının gecə mənzərəsi sizi gözləyir.\n\n**Proqram**\n\n20.00 Kabataş iskələsində görüş\n\n21.00 Dənizə çıxış\n\n23.30 – 00.00 Qayıdış\n\n**Marşrut**\n\nKabataş, Dolmabahçə sarayı, Çırağan sarayı, Ortaköy məscidi, 15 İyul Şəhidlər körpüsü, Bebek, Rumeli Hisarı, Fatih Sultan Mehmet körpüsü, Anadolu Hisarı, Bəylərbəyi sarayı, Kuzguncuk, Üsküdar, Qız qülləsi (uzaqdan) və Kabataş.\n\n**İştirak haqqı: 1000 TL**\n\nTədbir **yalnız tələbələr üçün** açıqdır və **yerlərin sayı məhduddur**. Qeydiyyat formasını doldurduqdan sonra ödəniş və iştirakın təsdiqi üçün sizinlə əlaqə saxlanılacaq.",
+        "fotoAciklama": "Boğazda işıqlı gəmi",
+        "fotoNotu": ""
+      }
     }
   ]
 }
