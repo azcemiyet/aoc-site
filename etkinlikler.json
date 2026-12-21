@@ -1,32 +1,134 @@
-[
-  {
-    "id": "tanisma-2026",
-    "baslik": "Tanışma toplantısı",
-    "etiket": "BULUŞMA",
-    "tarih": "2026-12-13T15:00:00+03:00",
-    "yer": "Nevada Coffee Vezneciler",
-    "foto": "img/etkinlik-tanisma.jpg",
-    "fotoAciklama": "Geçen yılki tanışma toplantısından",
-    "fotoNotu": ""
-  },
-  {
-    "id": "hemreylik-gunu-bogaz-turu",
-    "baslik": "Həmrəylik Günü Boğaz Turu",
-    "etiket": "MİLLİ GÜN",
-    "tarih": "2026-12-26T20:00:00+03:00",
-    "yer": "Kabataş İskelesi",
-    "foto": "img/etkinlik-hemreylik.jpg",
-    "fotoAciklama": "Işıklı tekne Boğaz’da",
-    "fotoNotu": ""
-  },
-  {
-    "id": "gozlem-gecesi-2027",
-    "baslik": "Gözlem gecesi",
-    "etiket": "AKADEMİK",
-    "tarih": "2027-01-17T20:00:00+03:00",
-    "yer": "İÜ Gözlemevi",
-    "foto": "",
-    "fotoAciklama": "Gözlemevinde teleskop",
-    "fotoNotu": ""
-  }
-]
+{
+  "etkinlikler": [
+    {
+      "baslik": "Tanışma toplantısı",
+      "etiket": "BULUŞMA",
+      "tarih": "2025-10-31T18:00:00+03:00",
+      "yer": "Nebula Cafe Restaurant",
+      "aciklama": "Dönemin ilk buluşması.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Gözlem gecesi",
+      "etiket": "AKADEMİK",
+      "tarih": "2025-11-28",
+      "yer": "İÜ Fen Fakültesi, Astronomi ve Uzay Bilimleri Bölümü",
+      "aciklama": "Teleskopla gök gözlemi.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Ayasofya gezisi",
+      "etiket": "GEZİ",
+      "tarih": "2025-12-13T15:00:00+03:00",
+      "yer": "Ayasofya Camii",
+      "aciklama": "Rehber anlatımlı, ücretsiz öğrenci gezisi.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Türk Dili Ailesi Günü",
+      "etiket": "KÜLTÜR",
+      "tarih": "2025-12-15T13:00:00+03:00",
+      "yer": "Marmara Üniversitesi Göztepe Yerleşkesi, Genç Ofis",
+      "aciklama": "Açılış konuşmaları, tanıtım sunumu ve sahne gösterileri.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Fransa'da Eğitim Fırsatları (webinar)",
+      "etiket": "AKADEMİK",
+      "tarih": "2026-01-30T21:30:00+03:00",
+      "yer": "Zoom",
+      "aciklama": "Konuşmacı: Arzu Eyyubova (İÜ mezunu, Université Bordeaux Montaigne).",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Rumeli Hisarı gezisi",
+      "etiket": "GEZİ",
+      "tarih": "2026-03-07T10:30:00+03:00",
+      "yer": "Rumeli Hisarı",
+      "aciklama": "",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "İftar gecesi",
+      "etiket": "BULUŞMA",
+      "tarih": "2026-03-11T18:30:00+03:00",
+      "yer": "Merhaba Uluslararası Öğrenci ve Araştırma Derneği",
+      "aciklama": "",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "İftar gecesi",
+      "etiket": "BULUŞMA",
+      "tarih": "2026-03-16T18:00:00+03:00",
+      "yer": "Avrasya Bir Vakfı",
+      "aciklama": "",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Türk Dünyası Kültür Günü",
+      "etiket": "KÜLTÜR",
+      "tarih": "2026-03-24T11:00:00+03:00",
+      "yer": "İÜ Ord. Prof. Dr. Cemil Bilsel Konferans Salonu",
+      "aciklama": "İÜ Uluslararası Öğrenciler Kulübü ile birlikte; Türk dünyasının farklı toplulukları tek sahnede.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Nevruz kutlamasında Azerbaycan standı",
+      "etiket": "KÜLTÜR",
+      "tarih": "2026-03-27T14:00:00+03:00",
+      "yer": "İÜ Beyazıt Ana Kampüs Bahçesi",
+      "aciklama": "İÜ Nevruz kutlamasında Azerbaycan standımız; Rektör standımızı ziyaret etti.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Bahar pikniği",
+      "etiket": "BULUŞMA",
+      "tarih": "2026-05-31T12:00:00+03:00",
+      "yer": "Belgrad Ormanı",
+      "aciklama": "",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Tanışma toplantısı",
+      "etiket": "BULUŞMA",
+      "tarih": "2026-12-13T15:00:00+03:00",
+      "yer": "Nevada Coffee Vezneciler",
+      "aciklama": "Yeni dönemin herkese açık tanışma buluşması.",
+      "foto": "",
+      "fotoAciklama": "",
+      "kayitLinki": ""
+    },
+    {
+      "baslik": "Həmrəylik Günü Boğaz Turu",
+      "etiket": "MİLLİ GÜN",
+      "tarih": "2026-12-26T20:00:00+03:00",
+      "yer": "Kabataş İskelesi",
+      "aciklama": "",
+      "foto": "img/etkinlik-hemreylik.jpg",
+      "fotoAciklama": "Işıklı tekne Boğaz'da",
+      "kayitLinki": ""
+    }
+  ]
+}

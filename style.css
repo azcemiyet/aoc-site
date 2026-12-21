@@ -466,6 +466,30 @@ body.menu-acik { overflow: hidden; }
 .notfound h1 { margin-top: 12px; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.05; }
 .notfound-text { margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: var(--gri); max-width: 560px; }
 
+/* Etkinlikler sayfası */
+.nav-item.is-active { color: var(--kirmizi-link); font-weight: 700; }
+.event-details { display: flex; flex-direction: column; gap: 32px; margin-top: 40px; }
+.event-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); overflow: hidden; border: 1px solid var(--cizgi); border-radius: 12px; background: #fff; scroll-margin-top: 100px; }
+.event-detail .event-photo { aspect-ratio: auto; min-height: 320px; }
+.event-detail-body { padding: 36px 40px; }
+.event-detail h2 { margin-top: 14px; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.15; }
+.event-facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 20px 0 0; padding: 16px 0; border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); }
+.event-facts dt { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--kirmizi-link); }
+.event-facts dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.event-text { margin-top: 20px; font-size: 16px; line-height: 1.7; color: #33363D; }
+.event-text p { margin: 0 0 12px; }
+.event-text ul { margin: 0 0 12px; padding-left: 20px; }
+.event-detail .btn { margin-top: 12px; }
+.past-grid { margin-top: 40px; }
+.event-card.is-past { scroll-margin-top: 100px; }
+.event-card.is-past .event-photo.no-photo { aspect-ratio: 16 / 5; background: var(--bordo); background-image: linear-gradient(45deg, var(--bordo-koyu) 25%, transparent 25%, transparent 75%, var(--bordo-koyu) 75%), linear-gradient(45deg, var(--bordo-koyu) 25%, transparent 25%, transparent 75%, var(--bordo-koyu) 75%); background-size: 14px 14px; background-position: 0 0, 7px 7px; }
+.event-card.is-past .event-body h3 { font-size: 22px; }
+@media (max-width: 760px) {
+  .event-detail { grid-template-columns: minmax(0, 1fr); }
+  .event-detail .event-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .event-detail-body { padding: 24px 20px; }
+}
+
 /* ---------- Tablet ve telefon ---------- */
 @media (max-width: 1024px) {
   .main-nav, .header-cta { display: none; }
