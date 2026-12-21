@@ -1,14 +1,42 @@
 {
   "haberler": [
     {
+      "baslik": "Tanışma toplantısı",
+      "etiket": "ETKİNLİK NOTU",
+      "tarih": "2026-12-13",
+      "ozet": "2026–27 döneminin ilk etkinliğinde 13 üniversiteden 50'ye yakın öğrenci ve mezunla bir araya geldik.",
+      "metin": "2026–27 döneminin ilk etkinliği olan tanışma toplantımızı 13 Aralık'ta Nevada Coffee Vezneciler'de gerçekleştirdik. 13 farklı üniversiteden 50'ye yakın öğrenci ve mezun bir araya geldi; eski dostlarla yeniden buluştuk, aramıza yeni katılanlarla tanıştık.\n\nToplantımıza Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu Sayın Alim Memmedov da katıldı. Sayın Memmedov öğrencilerimizle tek tek tanıştı, Türkiye'deki eğitim hayatına dair tavsiyelerini ve öğrencilerden beklentilerini paylaştı, sorularımızı yanıtladı.\n\nSohbetin ardından hep birlikte Mafya oynadık ve günü keyifli bir oyunla tamamladık.\n\nKatılan herkese teşekkür ederiz. Yeni dönemin etkinliklerinde yeniden buluşmak dileğiyle!",
+      "bilgi": [
+        {
+          "baslik": "Tarih",
+          "deger": "13 Aralık 2026 · Pazar"
+        },
+        {
+          "baslik": "Saat",
+          "deger": "15.00"
+        },
+        {
+          "baslik": "Yer",
+          "deger": "Nevada Coffee, Vezneciler"
+        },
+        {
+          "baslik": "Konuk",
+          "deger": "Alim Memmedov, Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu"
+        }
+      ],
+      "foto": "",
+      "fotoAciklama": "",
+      "galeri": []
+    },
+    {
       "baslik": "Kara Harp Okulu mezunlarımız",
       "etiket": "GURUR",
       "tarih": "2026-08-30",
       "ozet": "Zafer Bayramı'nda 5 üyemiz Milli Savunma Üniversitesi Kara Harp Okulu'ndan mezun oldu.",
       "metin": "",
+      "bilgi": [],
       "foto": "img/haber-kho.jpg",
       "fotoAciklama": "Kara Harp Okulu mezunu dört üye üniforma ve takım elbiseyle",
-      "bilgi": [],
       "galeri": []
     },
     {
@@ -17,9 +45,9 @@
       "tarih": "2026-11",
       "ozet": "Morehead-Cain Global Fellows programına seçilen Rüfet Alizade, Capitol Hill ve BM New York'ta Azerbaycan'ı temsil etti.",
       "metin": "",
+      "bilgi": [],
       "foto": "img/haber-capitol.jpg",
       "fotoAciklama": "Rüfet Alizade Capitol Hill'de",
-      "bilgi": [],
       "galeri": []
     },
     {
@@ -28,9 +56,9 @@
       "tarih": "2025-12-15",
       "ozet": "Dünya Türk Dili Ailesi Günü'nde görev alan üyelerimiz Gençlik ve Spor Bakanlığı tarafından ödüllendirildi.",
       "metin": "",
+      "bilgi": [],
       "foto": "img/haber-tesekkur.jpg",
       "fotoAciklama": "Teşekkür belgesi alan üç yönetim kurulu üyesi",
-      "bilgi": [],
       "galeri": []
     }
   ]
