@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261222g">
-  <script src="../main.js?v=20261222g" defer></script>
+  <link rel="stylesheet" href="../style.css?v=20261222h">
+  <script src="../main.js?v=20261222h" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">Məzmuna keç</a>
@@ -47,7 +47,14 @@
         <a class="nav-item" href="rehber.html">Bələdçi</a>
         <a class="nav-item" href="iletisim.html">Əlaqə</a>
       </nav>
-      <a class="lang-switch" href="../hakkimizda.html" hreflang="tr" lang="tr" title="Türkçe" data-dil>TR</a>
+      <div class="lang-menu">
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="Dil seçimi">AZ<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="lang-list" hidden>
+          <a href="/hakkimizda.html" hreflang="tr" lang="tr" data-dil><span>TR · Türkçe</span></a>
+          <a href="/az/hakkimizda.html" hreflang="az" lang="az" data-dil aria-current="true"><span>AZ · Azərbaycanca</span><svg class="lang-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></a>
+          <a href="/en/hakkimizda.html" hreflang="en" lang="en" data-dil><span>EN · English</span></a>
+        </div>
+      </div>
       <a class="btn btn-red header-cta" href="#" data-uye-formu>Bizə qoşul</a>
 
       <button type="button" class="menu-btn" aria-label="Menyunu aç" aria-expanded="false" aria-controls="mobil-menu">
@@ -74,7 +81,6 @@
       <a class="mobile-link" href="haberler.html">Xəbərlər</a>
       <a class="mobile-link" href="rehber.html">Bələdçi</a>
       <a class="mobile-link" href="iletisim.html">Əlaqə</a>
-      <a class="lang-switch lang-mobile" href="../hakkimizda.html" hreflang="tr" lang="tr" title="Türkçe" data-dil>TR</a>
       <a class="btn btn-red mobile-cta" href="#" data-uye-formu>Bizə qoşul</a>
       <div class="mobile-contact">
         azerbaycanogrencicemiyeti@gmail.com<br>
