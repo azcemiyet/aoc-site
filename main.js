@@ -451,7 +451,7 @@ function bultenFormu() {
   function git(adim) { i = (i + adim + liste.length) % liste.length; goster(); }
   function ac(linkler, n) {
     if (!kutu) kur();
-    liste = linkler.map((a) => ({ href: a.getAttribute('href'), aciklama: a.dataset.aciklama || '' }));
+    liste = linkler;
     i = n; goster();
     kutu.classList.add('acik');
     document.body.style.overflow = 'hidden';
@@ -462,7 +462,12 @@ function bultenFormu() {
     if (!a) return;
     e.preventDefault();
     const linkler = [...a.closest('.detail-gallery').querySelectorAll('a')];
-    ac(linkler, linkler.indexOf(a));
+    const liste = linkler.map((l) => ({ href: l.getAttribute('href'), aciklama: l.dataset.aciklama || '' }));
+    // Sayfanın en üstündeki ana fotoğraf da galeride ilk sırada görünür.
+    const ana = document.querySelector('.detail-photo img');
+    const ek = ana ? 1 : 0;
+    if (ana) liste.unshift({ href: ana.getAttribute('src'), aciklama: ana.closest('figure').querySelector('figcaption')?.textContent || '' });
+    ac(liste, linkler.indexOf(a) + ek);
   });
   document.addEventListener('keydown', (e) => {
     if (!kutu || !kutu.classList.contains('acik')) return;
