@@ -9,19 +9,27 @@
       "bilgi": [
         {
           "baslik": "Tarih",
-          "deger": "13 Aralık 2026 · Pazar"
+          "deger": "13 Aralık 2026 · Pazar",
+          "baslikAz": "Tarix",
+          "degerAz": "13 Dekabr 2026 · Bazar"
         },
         {
           "baslik": "Saat",
-          "deger": "15.00"
+          "deger": "15.00",
+          "baslikAz": "Saat",
+          "degerAz": "15.00"
         },
         {
           "baslik": "Yer",
-          "deger": "Nevada Coffee, Vezneciler"
+          "deger": "Nevada Coffee, Vezneciler",
+          "baslikAz": "Yer",
+          "degerAz": "Nevada Coffee, Vezneciler"
         },
         {
           "baslik": "Konuk",
-          "deger": "Alim Memmedov, Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu"
+          "deger": "Alim Memmedov, Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu",
+          "baslikAz": "Qonaq",
+          "degerAz": "Alim Məmmədov, Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu"
         }
       ],
       "foto": "/img/haber/tanisma-kapak.jpg",
@@ -29,21 +37,31 @@
       "galeri": [
         {
           "foto": "/img/haber/tanisma-konsolos.jpg",
-          "aciklama": "Konsolos Sayın Alim Memmedov öğrencilerimizle sohbet ederken"
+          "aciklama": "Konsolos Sayın Alim Memmedov öğrencilerimizle sohbet ederken",
+          "aciklamaAz": "Konsul cənab Alim Məmmədov tələbələrimizlə söhbət edərkən"
         },
         {
           "foto": "/img/haber/tanisma-mafya-1.jpg",
-          "aciklama": "Mafya oyunumuzdan"
+          "aciklama": "Mafya oyunumuzdan",
+          "aciklamaAz": "Mafiya oyunumuzdan"
         },
         {
           "foto": "/img/haber/tanisma-mafya-2.jpg",
-          "aciklama": "Mafya oyunumuzdan"
+          "aciklama": "Mafya oyunumuzdan",
+          "aciklamaAz": "Mafiya oyunumuzdan"
         },
         {
           "foto": "/img/haber/tanisma-yonetim-kurulu.jpg",
-          "aciklama": "Yönetim kurulu ekibimiz"
+          "aciklama": "Yönetim kurulu ekibimiz",
+          "aciklamaAz": "İdarə heyəti komandamız"
         }
-      ]
+      ],
+      "az": {
+        "baslik": "Tanışlıq görüşü",
+        "ozet": "2026–27 tədris ilinin ilk tədbirində 13 universitetdən 50-yə yaxın tələbə və məzunla bir araya gəldik.",
+        "metin": "2026–27 tədris ilinin ilk tədbiri olan tanışlıq görüşümüzü 13 dekabrda Veznecilerdəki Nevada Coffee-də keçirdik. 13 müxtəlif universitetdən 50-yə yaxın tələbə və məzun bir araya gəldi; köhnə dostlarla yenidən görüşdük, aramıza yeni qoşulanlarla tanış olduq.\n\nGörüşümüzdə Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu cənab Alim Məmmədov da iştirak etdi. Cənab Məmmədov tələbələrimizlə bir-bir tanış oldu, Türkiyədəki təhsil həyatı ilə bağlı tövsiyələrini və tələbələrdən gözləntilərini bölüşdü, suallarımızı cavablandırdı.\n\nSöhbətdən sonra hamılıqla Mafiya oynadıq və günü əyləncəli bir oyunla başa vurduq.\n\nİştirak edən hər kəsə təşəkkür edirik. Yeni tədris ilinin tədbirlərində yenidən görüşmək ümidi ilə!",
+        "fotoAciklama": "Tanışlıq görüşündə dairəvi oturan tələbələr və çıxış edən bir üzv"
+      }
     },
     {
       "baslik": "Kara Harp Okulu mezunlarımız",
@@ -54,7 +72,13 @@
       "bilgi": [],
       "foto": "img/haber-kho.jpg",
       "fotoAciklama": "Kara Harp Okulu mezunu dört üye üniforma ve takım elbiseyle",
-      "galeri": []
+      "galeri": [],
+      "az": {
+        "baslik": "Quru Qoşunları Hərbi Məktəbini bitirən üzvlərimiz",
+        "ozet": "Zəfər Bayramında 5 üzvümüz Türkiyə Milli Müdafiə Universitetinin Quru Qoşunları Hərbi Məktəbini bitirdi.",
+        "metin": "",
+        "fotoAciklama": "Hərbi Məktəbi bitirən dörd üzv hərbi forma və kostyumda"
+      }
     },
     {
       "baslik": "Başkanımız Capitol Hill'de",
@@ -65,7 +89,13 @@
       "bilgi": [],
       "foto": "img/haber-capitol.jpg",
       "fotoAciklama": "Rüfet Alizade Capitol Hill'de",
-      "galeri": []
+      "galeri": [],
+      "az": {
+        "baslik": "Sədrimiz Capitol Hill-də",
+        "ozet": "Morehead-Cain Global Fellows proqramına seçilən Rüfət Əlizadə Capitol Hill-də və BMT-nin Nyu-Yorkdakı mənzil-qərargahında Azərbaycanı təmsil etdi.",
+        "metin": "",
+        "fotoAciklama": "Rüfət Əlizadə Capitol Hill-də"
+      }
     },
     {
       "baslik": "Üyelerimize teşekkür belgesi",
@@ -76,7 +106,13 @@
       "bilgi": [],
       "foto": "img/haber-tesekkur.jpg",
       "fotoAciklama": "Teşekkür belgesi alan üç yönetim kurulu üyesi",
-      "galeri": []
+      "galeri": [],
+      "az": {
+        "baslik": "Üzvlərimizə təşəkkürnamə",
+        "ozet": "Dünya Türk Dil Ailəsi Günündə iştirak edən üzvlərimiz Türkiyə Gənclik və İdman Nazirliyi tərəfindən mükafatlandırıldı.",
+        "metin": "",
+        "fotoAciklama": "Təşəkkürnamə alan üç idarə heyəti üzvü"
+      }
     }
   ]
 }
