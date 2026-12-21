@@ -573,3 +573,36 @@ body.menu-acik { overflow: hidden; }
   .lb-govde { max-width: 100vw; }
   .lb-geri, .lb-ileri { top: auto; bottom: 20px; transform: none; }
 }
+
+/* İletişim */
+.contact-page { padding-top: 40px; padding-bottom: 96px; }
+.contact-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 8px 0 16px; }
+.contact-title em { font-style: italic; font-weight: 500; color: var(--kirmizi); }
+.contact-lead { font-size: 18px; color: var(--gri); max-width: 620px; line-height: 1.55; margin: 0 0 48px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.contact-form { background: var(--bej); border-radius: 16px; padding: 32px; display: grid; gap: 18px; }
+.contact-form h2 { margin: 0; font-size: 22px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1px solid var(--cizgi); border-radius: 10px; background: #fff; width: 100%; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--bordo); border-color: transparent; }
+.contact-form .bal { position: absolute; left: -9999px; }
+.contact-form .btn { justify-self: start; border: 0; cursor: pointer; }
+.contact-form .btn:disabled { opacity: .6; cursor: default; }
+.form-kvkk { font-size: 13px; color: var(--gri); margin: 0; }
+.form-durum { margin: 0; font-weight: 600; }
+.form-durum.ok { color: #0b6e4f; }
+.form-durum.hata { color: var(--kirmizi-link); }
+.contact-side { display: grid; gap: 12px; }
+.contact-card { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--cizgi); border-radius: 12px; text-decoration: none; color: var(--metin); transition: border-color .2s, transform .2s; overflow-wrap: anywhere; }
+.contact-card:hover { border-color: var(--bordo); transform: translateY(-2px); }
+.cc-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--kirmizi-link); margin: 0; }
+.cc-value { font-weight: 600; }
+.contact-new { background: var(--bordo); color: #fff; border-radius: 12px; padding: 20px; margin-top: 8px; }
+.contact-new .cc-label { color: var(--bej-vurgu); }
+.contact-new p:last-child { margin: 8px 0 0; line-height: 1.55; }
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 22px; }
+}

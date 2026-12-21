@@ -404,3 +404,26 @@ function bultenFormu() {
     if (e.key === 'ArrowLeft') git(-1);
   });
 })();
+
+// İletişim formu: mesaj sayfadan çıkmadan cemiyet mailine gider (FormSubmit).
+(function () {
+  const form = document.getElementById('iletisim-formu');
+  if (!form) return;
+  const durum = form.querySelector('.form-durum');
+  const buton = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    buton.disabled = true; durum.className = 'form-durum'; durum.textContent = 'Gönderiliyor…';
+    try {
+      const cevap = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const veri = await cevap.json().catch(() => ({}));
+      if (!cevap.ok || String(veri.success) === 'false') throw new Error(veri.message || 'hata');
+      form.reset();
+      durum.className = 'form-durum ok';
+      durum.textContent = 'Teşekkürler! Mesajınız bize ulaştı, 1–3 gün içinde dönüş yapacağız.';
+    } catch (hata) {
+      durum.className = 'form-durum hata';
+      durum.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin ya da azerbaycanogrencicemiyeti@gmail.com adresine yazın.';
+    } finally { buton.disabled = false; }
+  });
+})();
