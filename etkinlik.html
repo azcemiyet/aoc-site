@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etkinlik · Azerbaycan Öğrenci Cemiyeti</title>
+  <meta name="description" content="Azerbaycan Öğrenci Cemiyeti'nin İstanbul'daki yaklaşan ve geçmiş etkinlikleri: buluşmalar, geziler, kültür günleri ve söyleşiler.">
+  <meta name="theme-color" content="#6E1423">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Etkinlikler · Azerbaycan Öğrenci Cemiyeti">
+  <meta property="og:description" content="Yaklaşan ve geçmiş etkinliklerimiz.">
+  <meta property="og:image" content="img/hero.jpg">
+  <meta property="og:locale" content="tr_TR">
+
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261221b">
+  <script src="main.js?v=20261221b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <!-- ============ ÜST MENÜ ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="logo-link">
+        <img class="logo" src="img/logo.png" alt="" width="51" height="52">
+        <span class="logo-text">Azerbaycan<br>Öğrenci Cemiyeti</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <div class="dropdown">
+          <button type="button" class="nav-item dropdown-toggle" aria-expanded="false" aria-controls="menu-hakkimizda">
+            Hakkımızda
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu" id="menu-hakkimizda" hidden>
+            <a href="hakkimizda.html">Cemiyetimiz</a>
+            <a href="yonetim-kurulu.html">Yönetim kurulu</a>
+          </div>
+        </div>
+        <a class="nav-item is-active" href="etkinlikler.html" aria-current="page">Etkinlikler</a>
+        <a class="nav-item" href="haberler.html">Haberler</a>
+        <a class="nav-item" href="rehber.html">Rehber</a>
+        <a class="nav-item" href="iletisim.html">İletişim</a>
+      </nav>
+
+      <a class="btn btn-red header-cta" href="#" data-uye-formu>Aramıza katıl</a>
+
+      <button type="button" class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobil-menu" hidden>
+    <div class="mobile-backdrop" data-menu-close></div>
+    <nav class="mobile-panel" aria-label="Telefon menüsü">
+      <button type="button" class="menu-close" aria-label="Menüyü kapat" data-menu-close>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button type="button" class="mobile-link mobile-sub-toggle" aria-expanded="false" aria-controls="mobil-alt">
+        Hakkımızda
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-sub" id="mobil-alt" hidden>
+        <a href="hakkimizda.html">Cemiyetimiz</a>
+        <a href="yonetim-kurulu.html">Yönetim kurulu</a>
+      </div>
+      <a class="mobile-link" href="etkinlikler.html" aria-current="page">Etkinlikler</a>
+      <a class="mobile-link" href="haberler.html">Haberler</a>
+      <a class="mobile-link" href="rehber.html">Rehber</a>
+      <a class="mobile-link" href="iletisim.html">İletişim</a>
+      <a class="btn btn-red mobile-cta" href="#" data-uye-formu>Aramıza katıl</a>
+      <div class="mobile-contact">
+        azerbaycanogrencicemiyeti@gmail.com<br>
+        Instagram · @iu_azerbaycan
+      </div>
+    </nav>
+  </div>
+
+  <main id="icerik">
+    <!-- Etkinlik bilgileri adresdeki ?e=... ile etkinlikler.json'dan gelir. -->
+    <article class="container detail" id="etkinlik-detay">
+      <p class="empty-note">Etkinlik yükleniyor…</p>
+    </article>
+  </main>
+
+  <!-- ============ ALT BİLGİ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-logo"><img src="img/logo.png" alt="" width="47" height="48" loading="lazy"><span class="logo-text">Azerbaycan<br>Öğrenci Cemiyeti</span></div>
+        <p>İstanbul'da okuyan Azerbaycanlı öğrencilerin cemiyeti.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">SAYFALAR</p>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="etkinlikler.html">Etkinlikler</a>
+        <a href="haberler.html">Haberler</a>
+        <a href="rehber.html">Rehber</a>
+        <a href="#" data-uye-formu>Aramıza katıl</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">İLETİŞİM</p>
+        <a href="mailto:azerbaycanogrencicemiyeti@gmail.com">azerbaycanogrencicemiyeti@gmail.com</a>
+        <a href="https://www.instagram.com/iu_azerbaycan/" rel="noopener" target="_blank">Instagram · @iu_azerbaycan</a>
+        <a href="https://www.linkedin.com/company/azerbaycan-%C3%B6%C4%9Frenci-cemiyeti/" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © <span id="yil">2026</span> Azerbaycan Öğrenci Cemiyeti · <a href="kvkk.html">KVKK ve gizlilik</a>
+    </div>
+    <div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+  </footer>
+</body>
+</html>

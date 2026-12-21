@@ -490,6 +490,24 @@ body.menu-acik { overflow: hidden; }
   .event-detail-body { padding: 24px 20px; }
 }
 
+/* Etkinlik detay sayfası */
+.upcoming-grid { margin-top: 40px; }
+.upcoming-grid, .past-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.detail { max-width: 860px; padding-top: 56px; padding-bottom: 96px; }
+.detail .breadcrumb { margin-bottom: 24px; }
+.past-label { margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--gri); }
+.detail-title { margin-top: 14px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.08; }
+.detail-cta { margin-top: 20px; }
+.detail-photo { margin: 32px 0 0; }
+.detail-photo img { width: 100%; height: auto; border-radius: 12px; }
+.detail-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--gri); }
+.detail-text { margin-top: 28px; font-size: 18px; }
+.detail-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 32px; }
+.detail-gallery a { display: block; overflow: hidden; border-radius: 10px; background: var(--bej); }
+.detail-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
+.detail-gallery a:hover img { transform: scale(1.03); }
+.detail-back { margin-top: 48px; }
+
 /* ---------- Tablet ve telefon ---------- */
 @media (max-width: 1024px) {
   .main-nav, .header-cta { display: none; }

@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   telefonMenu();
   yaklasanEtkinlikler();
   etkinlikSayfasi();
+  etkinlikDetay();
   bultenFormu();
   const yil = document.getElementById('yil');
   if (yil) yil.textContent = new Date().getFullYear();
@@ -129,12 +130,11 @@ async function etkinlikSayfasi() {
     const yaklasan = hepsi.filter((e) => gecmediMi(e)).sort((a, b) => a.baslangic - b.baslangic);
     const gecmis = hepsi.filter((e) => !gecmediMi(e)).sort((a, b) => b.baslangic - a.baslangic);
     yaklasanKutu.innerHTML = yaklasan.length
-      ? yaklasan.map(detayKart).join('')
+      ? yaklasan.map((e) => kart(e)).join('')
       : '<p class="empty-note">Şu an planlanmış bir etkinlik yok. Yeni etkinlikleri Instagram hesabımızdan da takip edebilirsin.</p>';
     gecmisKutu.innerHTML = gecmis.length
       ? gecmis.map((e) => kart(e, true)).join('')
       : '<p class="empty-note">Henüz geçmiş etkinlik eklenmedi.</p>';
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (hata) {
     yaklasanKutu.innerHTML = '<p class="empty-note">Etkinlikler şu an yüklenemedi, lütfen sayfayı yenile.</p>';
   }
@@ -161,7 +161,7 @@ function kart(e, gecmis = false) {
   const kredi = e.fotoNotu ? `<span class="photo-credit">${esc(e.fotoNotu)}</span>` : '';
   const zaman = gecmis ? `${d.getDate()} ${AYLAR_KUCUK[d.getMonth()]} ${d.getFullYear()}` : `${GUNLER[d.getDay()]}${e.saatVar ? ' · ' + saat(d) : ''}`;
   return `
-    <a class="event-card${gecmis ? ' is-past' : ''}" href="etkinlikler.html#${esc(e.id)}"${gecmis ? ` id="${esc(e.id)}"` : ''}>
+    <a class="event-card${gecmis ? ' is-past' : ''}" href="etkinlik?e=${encodeURIComponent(e.id)}">
       <div class="event-photo${e.foto ? '' : ' no-photo'}">
         ${foto}
         ${gecmis ? '' : rozet(d)}
@@ -175,28 +175,35 @@ function kart(e, gecmis = false) {
     </a>`;
 }
 
-function detayKart(e) {
-  const d = e.baslangic;
-  const foto = e.foto
-    ? `<img src="${esc(e.foto)}" alt="${esc(e.fotoAciklama || '')}">`
-    : '';
-  const kayit = e.kayitLinki
-    ? `<a class="btn btn-red" href="${esc(e.kayitLinki)}" target="_blank" rel="noopener">Kayıt ol</a>`
-    : '';
-  return `
-    <article class="event-detail" id="${esc(e.id)}">
-      <div class="event-photo${e.foto ? '' : ' no-photo'}">${foto}${rozet(d)}</div>
-      <div class="event-detail-body">
-        <span class="event-tag">${esc(e.etiket || 'ETKİNLİK')}</span>
-        <h2>${esc(e.baslik)}</h2>
-        <dl class="event-facts">
-          <div><dt>TARİH</dt><dd>${tarihYazisi(e)}</dd></div>
-          <div><dt>YER</dt><dd>${esc(e.yer || '')}</dd></div>
-        </dl>
-        ${e.aciklama ? `<div class="event-text">${metin(e.aciklama)}</div>` : ''}
-        ${kayit}
-      </div>
-    </article>`;
+async function etkinlikDetay() {
+  const kutu = document.getElementById('etkinlik-detay');
+  if (!kutu) return;
+  const id = new URLSearchParams(location.search).get('e');
+  try {
+    const e = (await etkinlikleriGetir()).find((x) => x.id === id);
+    if (!e) {
+      kutu.innerHTML = '<p class="empty-note">Bu etkinlik bulunamadı. <a href="etkinlikler">Tüm etkinliklere dön</a>.</p>';
+      return;
+    }
+    document.title = `${e.baslik} · Azerbaycan Öğrenci Cemiyeti`;
+    const gecmis = !gecmediMi(e);
+    const galeri = (e.galeri || []).map((g) => (typeof g === 'string' ? g : g && g.foto)).filter(Boolean);
+    kutu.innerHTML = `
+      <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <a href="etkinlikler">Etkinlikler</a> <span aria-hidden="true">/</span> <span>${esc(e.baslik)}</span></nav>
+      <span class="event-tag">${esc(e.etiket || 'ETKİNLİK')}</span>${gecmis ? ' <span class="past-label">Geçmiş etkinlik</span>' : ''}
+      <h1 class="detail-title">${esc(e.baslik)}</h1>
+      <dl class="event-facts">
+        <div><dt>TARİH</dt><dd>${tarihYazisi(e)}</dd></div>
+        <div><dt>YER</dt><dd>${esc(e.yer || '')}</dd></div>
+      </dl>
+      ${e.kayitLinki && !gecmis ? `<a class="btn btn-red btn-lg detail-cta" href="${esc(e.kayitLinki)}" target="_blank" rel="noopener">Kayıt ol</a>` : ''}
+      ${e.foto ? `<figure class="detail-photo"><img src="${esc(e.foto)}" alt="${esc(e.fotoAciklama || '')}">${e.fotoNotu ? `<figcaption>${esc(e.fotoNotu)}</figcaption>` : ''}</figure>` : ''}
+      ${e.aciklama ? `<div class="event-text detail-text">${metin(e.aciklama)}</div>` : ''}
+      ${galeri.length ? `<div class="detail-gallery">${galeri.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+      <p class="detail-back"><a class="link-arrow" href="etkinlikler">← Tüm etkinlikler</a></p>`;
+  } catch (hata) {
+    kutu.innerHTML = '<p class="empty-note">Etkinlik şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+  }
 }
 
 // Paneldeki açıklama alanı: **kalın**, *italik*, [link](adres), madde listesi ve paragraflar.
