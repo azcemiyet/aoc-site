@@ -66,7 +66,20 @@ collections:
                 fields:
                   - { name: foto, label: "Fotoğraf", widget: image }
                   - { name: aciklama, label: "Fotoğraf altı yazısı", widget: string, required: false, hint: "Kısa olsun, ör. 'Mafya oyunumuzdan'" }
+                  - { name: aciklamaAz, label: "🇦🇿 Foto altı yazısı (Azərbaycanca)", widget: string, required: false }
               - { name: kayitLinki, label: "Kayıt formu linki", widget: string, required: false, hint: "Google Form vb. Boş bırakılırsa 'Kayıt ol' butonu çıkmaz." }
+              - name: az
+                label: "🇦🇿 Azərbaycanca"
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Sitenin Azərbaycanca sayfasında görünür. Foto, tarih ve kayıt linki aynı kalır; yalnız yazıları çevir. Boş bırakılan alanda Türkçesi görünür."
+                fields:
+                  - { name: baslik, label: "Başlıq", widget: string, required: false }
+                  - { name: yer, label: "Yer", widget: string, required: false }
+                  - { name: aciklama, label: "Təsvir", widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+                  - { name: fotoAciklama, label: "Fotoda nə var? (görmə məhdudiyyətli şəxslər üçün)", widget: string, required: false }
+                  - { name: fotoNotu, label: "Foto qeydi", widget: string, required: false }
 
   - name: haberler
     label: Haberler
@@ -108,6 +121,8 @@ collections:
                 fields:
                   - { name: baslik, label: "Başlık", widget: string, hint: "Tarih, Saat, Yer, Konuk…" }
                   - { name: deger, label: "Bilgi", widget: string }
+                  - { name: baslikAz, label: "🇦🇿 Başlıq (Azərbaycanca)", widget: string, required: false, hint: "Tarix, Saat, Yer, Qonaq…" }
+                  - { name: degerAz, label: "🇦🇿 Məlumat (Azərbaycanca)", widget: string, required: false }
               - { name: foto, label: "Ana fotoğraf", widget: image, required: false, hint: "Haberin en üstünde ve kartta görünür. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)" }
               - { name: fotoAciklama, label: "Fotoğrafta ne var? (görme engelliler için)", widget: string, required: false }
               - name: galeri
@@ -120,3 +135,15 @@ collections:
                 fields:
                   - { name: foto, label: "Fotoğraf", widget: image }
                   - { name: aciklama, label: "Fotoğraf altı yazısı", widget: string, required: false, hint: "Kısa olsun, ör. 'Yönetim kurulu ekibimiz'" }
+                  - { name: aciklamaAz, label: "🇦🇿 Foto altı yazısı (Azərbaycanca)", widget: string, required: false }
+              - name: az
+                label: "🇦🇿 Azərbaycanca"
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Sitenin Azərbaycanca sayfasında görünür. Foto ve tarih aynı kalır; yalnız yazıları çevir. Boş bırakılan alanda Türkçesi görünür. Bilgi kutusu ve foto altı yazılarının Azərbaycancası kendi satırlarında."
+                fields:
+                  - { name: baslik, label: "Başlıq", widget: string, required: false }
+                  - { name: ozet, label: "Kart xülasəsi", widget: text, required: false }
+                  - { name: metin, label: "Xəbər mətni", widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+                  - { name: fotoAciklama, label: "Fotoda nə var? (görmə məhdudiyyətli şəxslər üçün)", widget: string, required: false }
