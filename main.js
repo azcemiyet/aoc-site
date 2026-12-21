@@ -189,7 +189,7 @@ async function etkinlikDetay() {
     }
     document.title = `${e.baslik} · Azerbaycan Öğrenci Cemiyeti`;
     const gecmis = !gecmediMi(e);
-    const galeri = (e.galeri || []).map((g) => (typeof g === 'string' ? g : g && g.foto)).filter(Boolean);
+    const galeri = galeriListesi(e.galeri);
     kutu.innerHTML = `
       <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <a href="etkinlikler">Etkinlikler</a> <span aria-hidden="true">/</span> <span>${esc(e.baslik)}</span></nav>
       <span class="event-tag">${esc(e.etiket || 'ETKİNLİK')}</span>${gecmis ? ' <span class="past-label">Geçmiş etkinlik</span>' : ''}
@@ -201,7 +201,7 @@ async function etkinlikDetay() {
       ${e.kayitLinki && !gecmis ? `<a class="btn btn-red btn-lg detail-cta" href="${esc(e.kayitLinki)}" target="_blank" rel="noopener">Kayıt ol</a>` : ''}
       ${e.foto ? `<figure class="detail-photo"><img src="${esc(e.foto)}" alt="${esc(e.fotoAciklama || '')}">${e.fotoNotu ? `<figcaption>${esc(e.fotoNotu)}</figcaption>` : ''}</figure>` : ''}
       ${e.aciklama ? `<div class="event-text detail-text">${metin(e.aciklama)}</div>` : ''}
-      ${galeri.length ? `<div class="detail-gallery">${galeri.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+      ${galeriHtml(galeri)}
       <p class="detail-back"><a class="link-arrow" href="etkinlikler">← Tüm etkinlikler</a></p>`;
   } catch (hata) {
     kutu.innerHTML = '<p class="empty-note">Etkinlik şu an yüklenemedi, lütfen sayfayı yenile.</p>';
@@ -286,7 +286,7 @@ async function haberDetay() {
     }
     document.title = `${h.baslik} · Azerbaycan Öğrenci Cemiyeti`;
     const bilgi = (h.bilgi || []).filter((b) => b && (b.baslik || b.deger));
-    const galeri = (h.galeri || []).map((g) => (typeof g === 'string' ? g : g && g.foto)).filter(Boolean);
+    const galeri = galeriListesi(h.galeri);
     kutu.innerHTML = `
       <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <a href="haberler">Haberler</a> <span aria-hidden="true">/</span> <span>${esc(h.baslik)}</span></nav>
       <span class="event-tag">${esc(h.etiket || 'HABER')}</span>
@@ -295,11 +295,27 @@ async function haberDetay() {
       ${h.foto ? `<figure class="detail-photo"><img src="${esc(h.foto)}" alt="${esc(h.fotoAciklama || '')}"></figure>` : ''}
       ${h.metin ? `<div class="event-text detail-text">${metin(h.metin)}</div>` : (h.ozet ? `<div class="event-text detail-text"><p>${esc(h.ozet)}</p></div>` : '')}
       ${bilgi.length ? `<dl class="info-box">${bilgi.map((b) => `<div><dt>${esc(b.baslik || '')}</dt><dd>${esc(b.deger || '')}</dd></div>`).join('')}</dl>` : ''}
-      ${galeri.length ? `<div class="detail-gallery">${galeri.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+      ${galeriHtml(galeri)}
       <p class="detail-back"><a class="link-arrow" href="haberler">← Tüm haberler</a></p>`;
   } catch (hata) {
     kutu.innerHTML = '<p class="empty-note">Haber şu an yüklenemedi, lütfen sayfayı yenile.</p>';
   }
+}
+
+// Galeri: her öğe ya düz fotoğraf yolu ya da { foto, aciklama }.
+function galeriListesi(liste) {
+  return (liste || [])
+    .map((g) => (typeof g === 'string' ? { foto: g, aciklama: '' } : { foto: g && g.foto, aciklama: (g && g.aciklama) || '' }))
+    .filter((g) => g.foto);
+}
+
+function galeriHtml(galeri) {
+  if (!galeri.length) return '';
+  return `<div class="detail-gallery">${galeri.map((g) => `
+    <figure>
+      <a href="${esc(g.foto)}" target="_blank" rel="noopener"><img src="${esc(g.foto)}" alt="${esc(g.aciklama)}" loading="lazy"></a>
+      ${g.aciklama ? `<figcaption>${esc(g.aciklama)}</figcaption>` : ''}
+    </figure>`).join('')}</div>`;
 }
 
 function esc(s) {

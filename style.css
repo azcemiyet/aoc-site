@@ -503,7 +503,9 @@ body.menu-acik { overflow: hidden; }
 .detail-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--gri); }
 .detail-text { margin-top: 28px; font-size: 18px; }
 .detail-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 32px; }
+.detail-gallery figure { margin: 0; }
 .detail-gallery a { display: block; overflow: hidden; border-radius: 10px; background: var(--bej); }
+.detail-gallery figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--gri); }
 .detail-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
 .detail-gallery a:hover img { transform: scale(1.03); }
 .detail-back { margin-top: 48px; }
