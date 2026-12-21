@@ -64,3 +64,52 @@ collections:
                 hint: "Etkinlik sayfasında yazının altında galeri olarak görünür. İstediğin kadar ekleyebilirsin."
                 field: { name: foto, label: "Fotoğraf", widget: image }
               - { name: kayitLinki, label: "Kayıt formu linki", widget: string, required: false, hint: "Google Form vb. Boş bırakılırsa 'Kayıt ol' butonu çıkmaz." }
+
+  - name: haberler
+    label: Haberler
+    description: "En yeni 3 haber ana sayfada görünür. Başlığın altında yayın tarihi gösterilir."
+    files:
+      - name: liste
+        label: Haber listesi
+        file: haberler.json
+        media_folder: /img/haber
+        public_folder: /img/haber
+        fields:
+          - name: haberler
+            label: Haberler
+            label_singular: Haber
+            widget: list
+            add_to_top: true
+            summary: "{{fields.tarih}} · {{fields.baslik}}"
+            fields:
+              - { name: baslik, label: "Başlık", widget: string }
+              - name: etiket
+                label: Etiket
+                widget: select
+                default: HABER
+                options: ["HABER", "GURUR", "ETKİNLİK NOTU", "DUYURU", "ANMA"]
+              - { name: tarih, label: "Yayın tarihi", widget: datetime, type: date, format: "YYYY-MM-DD" }
+              - { name: ozet, label: "Kart özeti", widget: text, hint: "Kartta başlığın altında görünen tek cümle." }
+              - name: metin
+                label: "Haber metni"
+                widget: markdown
+                required: false
+                buttons: [bold, italic, link, bulleted-list]
+                editor_components: []
+              - name: bilgi
+                label: "Bilgi kutusu"
+                label_singular: "Satır"
+                widget: list
+                required: false
+                hint: "Metnin altında bej kutuda görünür. Örn. Tarih · 13 Aralık 2026"
+                fields:
+                  - { name: baslik, label: "Başlık", widget: string, hint: "Tarih, Saat, Yer, Konuk…" }
+                  - { name: deger, label: "Bilgi", widget: string }
+              - { name: foto, label: "Ana fotoğraf", widget: image, required: false }
+              - { name: fotoAciklama, label: "Fotoğrafta ne var? (görme engelliler için)", widget: string, required: false }
+              - name: galeri
+                label: "Diğer fotoğraflar"
+                label_singular: "Fotoğraf"
+                widget: list
+                required: false
+                field: { name: foto, label: "Fotoğraf", widget: image }
