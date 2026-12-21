@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   haberDetay();
   bultenFormu();
   document.querySelectorAll('[data-dil]').forEach((a) => { a.href = a.getAttribute('href') + location.search; });
+  dilMenusu();
   const yil = document.getElementById('yil');
   if (yil) yil.textContent = new Date().getFullYear();
 });
@@ -495,3 +496,20 @@ function bultenFormu() {
     } finally { buton.disabled = false; }
   });
 })();
+
+/* ---------- Dil seçimi (TR / AZ / EN) ---------- */
+function dilMenusu() {
+  document.querySelectorAll('.lang-menu').forEach((m) => {
+    const btn = m.querySelector('.lang-btn');
+    const liste = m.querySelector('.lang-list');
+    const kapat = () => { liste.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const acik = !liste.hidden;
+      liste.hidden = acik;
+      btn.setAttribute('aria-expanded', String(!acik));
+    });
+    document.addEventListener('click', (e) => { if (!m.contains(e.target)) kapat(); });
+    m.addEventListener('keydown', (e) => { if (e.key === 'Escape') { kapat(); btn.focus(); } });
+  });
+}
