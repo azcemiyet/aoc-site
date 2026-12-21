@@ -405,7 +405,7 @@ function bultenFormu() {
   });
 })();
 
-// İletişim formu: mesaj sayfadan çıkmadan cemiyet mailine gider (FormSubmit).
+// İletişim formu: mesaj sayfadan çıkmadan cemiyet mailine gider (Web3Forms).
 (function () {
   const form = document.getElementById('iletisim-formu');
   if (!form) return;
@@ -415,7 +415,9 @@ function bultenFormu() {
     e.preventDefault();
     buton.disabled = true; durum.className = 'form-durum'; durum.textContent = 'Gönderiliyor…';
     try {
-      const cevap = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const sure = new AbortController(); const zamanlayici = setTimeout(() => sure.abort(), 20000);
+      const cevap = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: sure.signal });
+      clearTimeout(zamanlayici);
       const veri = await cevap.json().catch(() => ({}));
       if (!cevap.ok || String(veri.success) === 'false') throw new Error(veri.message || 'hata');
       form.reset();
