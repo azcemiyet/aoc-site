@@ -6,11 +6,74 @@
 // Form hazır olunca linki buraya yapıştır; sitedeki tüm "Aramıza katıl" butonları değişir.
 const UYE_FORMU = 'https://forms.gle/BURAYA-UYE-FORMU-LINKI';
 
-const AYLAR = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN',
-  'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
-const AYLAR_KUCUK = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+// Dil: Azərbaycanca sayfalar /az/ klasöründe durur ve <html lang="az"> taşır.
+const AZ = document.documentElement.lang === 'az';
+const KOK = AZ ? '../' : ''; // json ve img dosyaları sitenin kökünde
+
+const AYLAR_KUCUK = AZ
+  ? ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr']
+  : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const AYLAR = AYLAR_KUCUK.map((a) => a.toLocaleUpperCase(AZ ? 'az' : 'tr'));
+const GUNLER = AZ
+  ? ['Bazar', 'Bazar ertəsi', 'Çərşənbə axşamı', 'Çərşənbə', 'Cümə axşamı', 'Cümə', 'Şənbə']
+  : ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+// Sitedeki kod içi yazılar. Yeni bir yazı eklenirse iki dilde de yazılmalı.
+const YAZI = AZ ? {
+  yukleniyorHata: 'Tədbirlər hazırda yüklənmədi. <a href="etkinlikler.html">Tədbirlər səhifəsinə</a> baxa bilərsən.',
+  yakindaEtkinlik: 'Yeni tədbirlər tezliklə burada olacaq. Xəbərdar olmaq üçün bülletenə abunə ola bilərsən.',
+  planYok: 'Hazırda planlaşdırılmış tədbir yoxdur. Yeni tədbirləri Instagram səhifəmizdən də izləyə bilərsən.',
+  gecmisYok: 'Hələ keçmiş tədbir əlavə olunmayıb.',
+  etkinlikHata: 'Tədbir hazırda yüklənmədi, zəhmət olmasa səhifəni yenilə.',
+  etkinliklerHata: 'Tədbirlər hazırda yüklənmədi, zəhmət olmasa səhifəni yenilə.',
+  etkinlikYok: 'Bu tədbir tapılmadı. <a href="etkinlikler">Bütün tədbirlərə qayıt</a>.',
+  anaSayfa: 'Ana səhifə', etkinlikler: 'Tədbirlər', haberler: 'Xəbərlər', konum: 'Mövqe',
+  gecmisEtkinlik: 'Keçmiş tədbir', tarih: 'TARİX', yer: 'YER', kayit: 'Qeydiyyatdan keç',
+  tumEtkinlikler: '← Bütün tədbirlər', tumHaberler: '← Bütün xəbərlər',
+  haberYakinda: 'Xəbərlər tezliklə burada olacaq.', haberYok: 'Hələ xəbər əlavə olunmayıb.',
+  haberlerHata: 'Xəbərlər hazırda yüklənmədi, zəhmət olmasa səhifəni yenilə.',
+  haberBulunamadi: 'Bu xəbər tapılmadı. <a href="haberler">Bütün xəbərlərə qayıt</a>.',
+  haberHata: 'Xəbər hazırda yüklənmədi, zəhmət olmasa səhifəni yenilə.',
+  epostaGecersiz: 'Zəhmət olmasa düzgün e-poçt ünvanı yaz.',
+  kvkkIsaretle: 'Davam etmək üçün KVKK razılıq qutusunu işarələ.',
+  bultenTesekkur: 'Təşəkkürlər! Bülleten tezliklə başlayır; o vaxta qədər bizi Instagram-da izləyə bilərsən.',
+  kapat: 'Bağla', onceki: 'Əvvəlki foto', sonraki: 'Növbəti foto',
+  gonderiliyor: 'Göndərilir…',
+  gonderildi: 'Təşəkkürlər! Mesajınız bizə çatdı, 1–3 gün ərzində cavab verəcəyik.',
+  gonderilemedi: 'Mesaj göndərilmədi. Zəhmət olmasa yenidən cəhd edin və ya azerbaycanogrencicemiyeti@gmail.com ünvanına yazın.',
+  etiket: { 'ETKİNLİK': 'TƏDBİR', 'BULUŞMA': 'GÖRÜŞ', 'GEZİ': 'GƏZİNTİ', 'KÜLTÜR': 'MƏDƏNİYYƏT', 'MİLLİ GÜN': 'MİLLİ GÜN', 'AKADEMİK': 'AKADEMİK',
+    'ANMA': 'ANIM', 'SPOR': 'İDMAN', 'ATÖLYE': 'MASTER-KLASS',
+    'HABER': 'XƏBƏR', 'GURUR': 'QÜRUR', 'ETKİNLİK NOTU': 'TƏDBİRDƏN QEYDLƏR', 'DUYURU': 'ELAN' },
+} : {
+  yukleniyorHata: 'Etkinlikler şu an yüklenemedi. <a href="etkinlikler.html">Etkinlikler sayfasına</a> göz atabilirsin.',
+  yakindaEtkinlik: 'Yeni etkinlikler yakında burada. Haberdar olmak için bültene abone olabilirsin.',
+  planYok: 'Şu an planlanmış bir etkinlik yok. Yeni etkinlikleri Instagram hesabımızdan da takip edebilirsin.',
+  gecmisYok: 'Henüz geçmiş etkinlik eklenmedi.',
+  etkinlikHata: 'Etkinlik şu an yüklenemedi, lütfen sayfayı yenile.',
+  etkinliklerHata: 'Etkinlikler şu an yüklenemedi, lütfen sayfayı yenile.',
+  etkinlikYok: 'Bu etkinlik bulunamadı. <a href="etkinlikler">Tüm etkinliklere dön</a>.',
+  anaSayfa: 'Ana sayfa', etkinlikler: 'Etkinlikler', haberler: 'Haberler', konum: 'Konum',
+  gecmisEtkinlik: 'Geçmiş etkinlik', tarih: 'TARİH', yer: 'YER', kayit: 'Kayıt ol',
+  tumEtkinlikler: '← Tüm etkinlikler', tumHaberler: '← Tüm haberler',
+  haberYakinda: 'Yakında haberler burada.', haberYok: 'Henüz haber eklenmedi.',
+  haberlerHata: 'Haberler şu an yüklenemedi, lütfen sayfayı yenile.',
+  haberBulunamadi: 'Bu haber bulunamadı. <a href="haberler">Tüm haberlere dön</a>.',
+  haberHata: 'Haber şu an yüklenemedi, lütfen sayfayı yenile.',
+  epostaGecersiz: 'Lütfen geçerli bir e-posta adresi yaz.',
+  kvkkIsaretle: 'Devam etmek için KVKK onay kutusunu işaretle.',
+  bultenTesekkur: 'Teşekkürler! Bülten çok yakında başlıyor; o zamana kadar Instagram\'dan takip edebilirsin.',
+  kapat: 'Kapat', onceki: 'Önceki fotoğraf', sonraki: 'Sonraki fotoğraf',
+  gonderiliyor: 'Gönderiliyor…',
+  gonderildi: 'Teşekkürler! Mesajınız bize ulaştı, 1–3 gün içinde dönüş yapacağız.',
+  gonderilemedi: 'Mesaj gönderilemedi. Lütfen tekrar deneyin ya da azerbaycanogrencicemiyeti@gmail.com adresine yazın.',
+  etiket: {},
+};
+
+// Panelden gelen yazı: Azərbaycanca sayfada "az" alanı doluysa o, boşsa Türkçesi.
+function al(o, alan) { return (AZ && o && o.az && o.az[alan]) || (o && o[alan]) || ''; }
+function etiketYaz(t, varsayilan) { const e = t || varsayilan; return YAZI.etiket[e] || e; }
+// Panelin yazdığı fotoğraf yolları: "/img/..." olduğu gibi, "img/..." ise /az/ altından köke çıkılır.
+function yol(p) { return !p || /^(https?:)?\//.test(p) ? (p || '') : KOK + p; }
 
 document.addEventListener('DOMContentLoaded', () => {
   uyeLinkleri();
@@ -22,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
   haberListeleri();
   haberDetay();
   bultenFormu();
+  document.querySelectorAll('[data-dil]').forEach((a) => { a.href = a.getAttribute('href') + location.search; });
   const yil = document.getElementById('yil');
   if (yil) yil.textContent = new Date().getFullYear();
 });
@@ -88,7 +152,7 @@ function telefonMenu() {
    Ana sayfa: tarihi geçmemiş en yakın 3 etkinlik.
    Etkinlikler sayfası: tüm yaklaşan etkinlikler (ayrıntılı) + geçmiş etkinlikler. */
 async function etkinlikleriGetir() {
-  const cevap = await fetch('etkinlikler.json', { cache: 'no-cache' });
+  const cevap = await fetch(KOK + 'etkinlikler.json', { cache: 'no-cache' });
   const veri = await cevap.json();
   const liste = Array.isArray(veri) ? veri : (veri.etkinlikler || []);
   return liste
@@ -117,9 +181,9 @@ async function yaklasanEtkinlikler() {
       .slice(0, 3);
     kutu.innerHTML = yaklasan.length
       ? yaklasan.map((e) => kart(e)).join('')
-      : '<p class="empty-note">Yeni etkinlikler yakında burada. Haberdar olmak için bültene abone olabilirsin.</p>';
+      : `<p class="empty-note">${YAZI.yakindaEtkinlik}</p>`;
   } catch (hata) {
-    kutu.innerHTML = '<p class="empty-note">Etkinlikler şu an yüklenemedi. <a href="etkinlikler.html">Etkinlikler sayfasına</a> göz atabilirsin.</p>';
+    kutu.innerHTML = `<p class="empty-note">${YAZI.yukleniyorHata}</p>`;
   }
 }
 
@@ -133,12 +197,12 @@ async function etkinlikSayfasi() {
     const gecmis = hepsi.filter((e) => !gecmediMi(e)).sort((a, b) => b.baslangic - a.baslangic);
     yaklasanKutu.innerHTML = yaklasan.length
       ? yaklasan.map((e) => kart(e)).join('')
-      : '<p class="empty-note">Şu an planlanmış bir etkinlik yok. Yeni etkinlikleri Instagram hesabımızdan da takip edebilirsin.</p>';
+      : `<p class="empty-note">${YAZI.planYok}</p>`;
     gecmisKutu.innerHTML = gecmis.length
       ? gecmis.map((e) => kart(e, true)).join('')
-      : '<p class="empty-note">Henüz geçmiş etkinlik eklenmedi.</p>';
+      : `<p class="empty-note">${YAZI.gecmisYok}</p>`;
   } catch (hata) {
-    yaklasanKutu.innerHTML = '<p class="empty-note">Etkinlikler şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+    yaklasanKutu.innerHTML = `<p class="empty-note">${YAZI.etkinliklerHata}</p>`;
   }
 }
 
@@ -150,7 +214,7 @@ function tarihYazisi(e) {
 }
 
 function saat(d) {
-  return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).replace(':', '.');
+  return d.toLocaleTimeString(AZ ? 'az-Latn-AZ' : 'tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).replace(':', '.');
 }
 
 function rozet(d) {
@@ -159,8 +223,8 @@ function rozet(d) {
 
 function kart(e, gecmis = false) {
   const d = e.baslangic;
-  const foto = e.foto ? `<img src="${esc(e.foto)}" alt="${esc(e.fotoAciklama || '')}" loading="lazy">` : '';
-  const kredi = e.fotoNotu ? `<span class="photo-credit">${esc(e.fotoNotu)}</span>` : '';
+  const foto = e.foto ? `<img src="${esc(yol(e.foto))}" alt="${esc(al(e, 'fotoAciklama'))}" loading="lazy">` : '';
+  const kredi = al(e, 'fotoNotu') ? `<span class="photo-credit">${esc(al(e, 'fotoNotu'))}</span>` : '';
   const zaman = gecmis ? `${d.getDate()} ${AYLAR_KUCUK[d.getMonth()]} ${d.getFullYear()}` : `${GUNLER[d.getDay()]}${e.saatVar ? ' · ' + saat(d) : ''}`;
   return `
     <a class="event-card${gecmis ? ' is-past' : ''}" href="etkinlik?e=${encodeURIComponent(e.id)}">
@@ -170,9 +234,9 @@ function kart(e, gecmis = false) {
         ${kredi}
       </div>
       <div class="event-body">
-        <span class="event-tag">${esc(e.etiket || 'ETKİNLİK')}</span>
-        <h3>${esc(e.baslik)}</h3>
-        <p class="event-meta">${zaman} · ${esc(e.yer || '')}</p>
+        <span class="event-tag">${esc(etiketYaz(e.etiket, 'ETKİNLİK'))}</span>
+        <h3>${esc(al(e, 'baslik'))}</h3>
+        <p class="event-meta">${zaman} · ${esc(al(e, 'yer'))}</p>
       </div>
     </a>`;
 }
@@ -184,27 +248,27 @@ async function etkinlikDetay() {
   try {
     const e = (await etkinlikleriGetir()).find((x) => x.id === id);
     if (!e) {
-      kutu.innerHTML = '<p class="empty-note">Bu etkinlik bulunamadı. <a href="etkinlikler">Tüm etkinliklere dön</a>.</p>';
+      kutu.innerHTML = `<p class="empty-note">${YAZI.etkinlikYok}</p>`;
       return;
     }
-    document.title = `${e.baslik} · Azerbaycan Öğrenci Cemiyeti`;
+    document.title = `${al(e, 'baslik')} · Azerbaycan Öğrenci Cemiyeti`;
     const gecmis = !gecmediMi(e);
     const galeri = galeriListesi(e.galeri);
     kutu.innerHTML = `
-      <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <a href="etkinlikler">Etkinlikler</a> <span aria-hidden="true">/</span> <span>${esc(e.baslik)}</span></nav>
-      <span class="event-tag">${esc(e.etiket || 'ETKİNLİK')}</span>${gecmis ? ' <span class="past-label">Geçmiş etkinlik</span>' : ''}
-      <h1 class="detail-title">${esc(e.baslik)}</h1>
+      <nav class="breadcrumb" aria-label="${YAZI.konum}"><a href="./">${YAZI.anaSayfa}</a> <span aria-hidden="true">/</span> <a href="etkinlikler">${YAZI.etkinlikler}</a> <span aria-hidden="true">/</span> <span>${esc(al(e, 'baslik'))}</span></nav>
+      <span class="event-tag">${esc(etiketYaz(e.etiket, 'ETKİNLİK'))}</span>${gecmis ? ` <span class="past-label">${YAZI.gecmisEtkinlik}</span>` : ''}
+      <h1 class="detail-title">${esc(al(e, 'baslik'))}</h1>
       <dl class="event-facts">
-        <div><dt>TARİH</dt><dd>${tarihYazisi(e)}</dd></div>
-        <div><dt>YER</dt><dd>${esc(e.yer || '')}</dd></div>
+        <div><dt>${YAZI.tarih}</dt><dd>${tarihYazisi(e)}</dd></div>
+        <div><dt>${YAZI.yer}</dt><dd>${esc(al(e, 'yer'))}</dd></div>
       </dl>
-      ${e.kayitLinki && !gecmis ? `<a class="btn btn-red btn-lg detail-cta" href="${esc(e.kayitLinki)}" target="_blank" rel="noopener">Kayıt ol</a>` : ''}
-      ${e.foto ? `<figure class="detail-photo"><img src="${esc(e.foto)}" alt="${esc(e.fotoAciklama || '')}">${e.fotoNotu ? `<figcaption>${esc(e.fotoNotu)}</figcaption>` : ''}</figure>` : ''}
-      ${e.aciklama ? `<div class="event-text detail-text">${metin(e.aciklama)}</div>` : ''}
+      ${e.kayitLinki && !gecmis ? `<a class="btn btn-red btn-lg detail-cta" href="${esc(e.kayitLinki)}" target="_blank" rel="noopener">${YAZI.kayit}</a>` : ''}
+      ${e.foto ? `<figure class="detail-photo"><img src="${esc(yol(e.foto))}" alt="${esc(al(e, 'fotoAciklama'))}">${al(e, 'fotoNotu') ? `<figcaption>${esc(al(e, 'fotoNotu'))}</figcaption>` : ''}</figure>` : ''}
+      ${al(e, 'aciklama') ? `<div class="event-text detail-text">${metin(al(e, 'aciklama'))}</div>` : ''}
       ${galeriHtml(galeri)}
-      <p class="detail-back"><a class="link-arrow" href="etkinlikler">← Tüm etkinlikler</a></p>`;
+      <p class="detail-back"><a class="link-arrow" href="etkinlikler">${YAZI.tumEtkinlikler}</a></p>`;
   } catch (hata) {
-    kutu.innerHTML = '<p class="empty-note">Etkinlik şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+    kutu.innerHTML = `<p class="empty-note">${YAZI.etkinlikHata}</p>`;
   }
 }
 
@@ -233,7 +297,7 @@ function slug(s) {
    Haberler haberler.json dosyasında durur; yönetim paneli (siteadresi/admin) yazar.
    Ana sayfa: en yeni 3 haber. Haberler sayfası: hepsi. Tek haber: haber?h=... */
 async function haberleriGetir() {
-  const cevap = await fetch('haberler.json', { cache: 'no-cache' });
+  const cevap = await fetch(KOK + 'haberler.json', { cache: 'no-cache' });
   const veri = await cevap.json();
   return (veri.haberler || [])
     .filter((h) => h && h.baslik && h.tarih)
@@ -254,10 +318,10 @@ function haberTarihi(d, sadeceAy = false) {
 function haberKart(h) {
   return `
     <a class="news-card" href="haber?h=${encodeURIComponent(h.id)}">
-      ${h.foto ? `<img src="${esc(h.foto)}" alt="${esc(h.fotoAciklama || '')}" loading="lazy">` : '<div class="news-nophoto" aria-hidden="true"></div>'}
-      <p class="news-meta"><span class="news-tag">${esc(h.etiket || 'HABER')}</span><span>${haberTarihi(h.d, h.sadeceAy)}</span></p>
-      <h3>${esc(h.baslik)}</h3>
-      ${h.ozet ? `<p>${esc(h.ozet)}</p>` : ''}
+      ${h.foto ? `<img src="${esc(yol(h.foto))}" alt="${esc(al(h, 'fotoAciklama'))}" loading="lazy">` : '<div class="news-nophoto" aria-hidden="true"></div>'}
+      <p class="news-meta"><span class="news-tag">${esc(etiketYaz(h.etiket, 'HABER'))}</span><span>${haberTarihi(h.d, h.sadeceAy)}</span></p>
+      <h3>${esc(al(h, 'baslik'))}</h3>
+      ${al(h, 'ozet') ? `<p>${esc(al(h, 'ozet'))}</p>` : ''}
     </a>`;
 }
 
@@ -267,10 +331,10 @@ async function haberListeleri() {
   if (!ana && !tum) return;
   try {
     const hepsi = await haberleriGetir();
-    if (ana) ana.innerHTML = hepsi.slice(0, 3).map(haberKart).join('') || '<p class="empty-note">Yakında haberler burada.</p>';
-    if (tum) tum.innerHTML = hepsi.map(haberKart).join('') || '<p class="empty-note">Henüz haber eklenmedi.</p>';
+    if (ana) ana.innerHTML = hepsi.slice(0, 3).map(haberKart).join('') || `<p class="empty-note">${YAZI.haberYakinda}</p>`;
+    if (tum) tum.innerHTML = hepsi.map(haberKart).join('') || `<p class="empty-note">${YAZI.haberYok}</p>`;
   } catch (hata) {
-    (ana || tum).innerHTML = '<p class="empty-note">Haberler şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+    (ana || tum).innerHTML = `<p class="empty-note">${YAZI.haberlerHata}</p>`;
   }
 }
 
@@ -281,31 +345,33 @@ async function haberDetay() {
   try {
     const h = (await haberleriGetir()).find((x) => x.id === id);
     if (!h) {
-      kutu.innerHTML = '<p class="empty-note">Bu haber bulunamadı. <a href="haberler">Tüm haberlere dön</a>.</p>';
+      kutu.innerHTML = `<p class="empty-note">${YAZI.haberBulunamadi}</p>`;
       return;
     }
-    document.title = `${h.baslik} · Azerbaycan Öğrenci Cemiyeti`;
-    const bilgi = (h.bilgi || []).filter((b) => b && (b.baslik || b.deger));
+    document.title = `${al(h, 'baslik')} · Azerbaycan Öğrenci Cemiyeti`;
+    const bilgi = (h.bilgi || []).filter((b) => b && (b.baslik || b.deger))
+      .map((b) => ({ baslik: (AZ && b.baslikAz) || b.baslik, deger: (AZ && b.degerAz) || b.deger }));
     const galeri = galeriListesi(h.galeri);
     kutu.innerHTML = `
-      <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <a href="haberler">Haberler</a> <span aria-hidden="true">/</span> <span>${esc(h.baslik)}</span></nav>
-      <span class="event-tag">${esc(h.etiket || 'HABER')}</span>
-      <h1 class="detail-title">${esc(h.baslik)}</h1>
+      <nav class="breadcrumb" aria-label="${YAZI.konum}"><a href="./">${YAZI.anaSayfa}</a> <span aria-hidden="true">/</span> <a href="haberler">${YAZI.haberler}</a> <span aria-hidden="true">/</span> <span>${esc(al(h, 'baslik'))}</span></nav>
+      <span class="event-tag">${esc(etiketYaz(h.etiket, 'HABER'))}</span>
+      <h1 class="detail-title">${esc(al(h, 'baslik'))}</h1>
       <p class="detail-date"><time datetime="${esc(String(h.tarih).slice(0, 10))}">${haberTarihi(h.d, h.sadeceAy)}</time></p>
-      ${h.foto ? `<figure class="detail-photo"><img src="${esc(h.foto)}" alt="${esc(h.fotoAciklama || '')}"></figure>` : ''}
-      ${h.metin ? `<div class="event-text detail-text">${metin(h.metin)}</div>` : (h.ozet ? `<div class="event-text detail-text"><p>${esc(h.ozet)}</p></div>` : '')}
+      ${h.foto ? `<figure class="detail-photo"><img src="${esc(yol(h.foto))}" alt="${esc(al(h, 'fotoAciklama'))}"></figure>` : ''}
+      ${al(h, 'metin') ? `<div class="event-text detail-text">${metin(al(h, 'metin'))}</div>` : (al(h, 'ozet') ? `<div class="event-text detail-text"><p>${esc(al(h, 'ozet'))}</p></div>` : '')}
       ${bilgi.length ? `<dl class="info-box">${bilgi.map((b) => `<div><dt>${esc(b.baslik || '')}</dt><dd>${esc(b.deger || '')}</dd></div>`).join('')}</dl>` : ''}
       ${galeriHtml(galeri)}
-      <p class="detail-back"><a class="link-arrow" href="haberler">← Tüm haberler</a></p>`;
+      <p class="detail-back"><a class="link-arrow" href="haberler">${YAZI.tumHaberler}</a></p>`;
   } catch (hata) {
-    kutu.innerHTML = '<p class="empty-note">Haber şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+    kutu.innerHTML = `<p class="empty-note">${YAZI.haberHata}</p>`;
   }
 }
 
 // Galeri: her öğe ya düz fotoğraf yolu ya da { foto, aciklama }.
 function galeriListesi(liste) {
   return (liste || [])
-    .map((g) => (typeof g === 'string' ? { foto: g, aciklama: '' } : { foto: g && g.foto, aciklama: (g && g.aciklama) || '' }))
+    .map((g) => (typeof g === 'string' ? { foto: g, aciklama: '' } : { foto: g && g.foto, aciklama: (g && ((AZ && g.aciklamaAz) || g.aciklama)) || '' }))
+    .map((g) => ({ ...g, foto: yol(g.foto) }))
     .filter((g) => g.foto);
 }
 
@@ -333,15 +399,15 @@ function bultenFormu() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.eposta.checkValidity()) {
-      mesaj.textContent = 'Lütfen geçerli bir e-posta adresi yaz.';
+      mesaj.textContent = YAZI.epostaGecersiz;
       form.eposta.focus();
       return;
     }
     if (!form.kvkk.checked) {
-      mesaj.textContent = 'Devam etmek için KVKK onay kutusunu işaretle.';
+      mesaj.textContent = YAZI.kvkkIsaretle;
       return;
     }
-    mesaj.textContent = 'Teşekkürler! Bülten çok yakında başlıyor; o zamana kadar Instagram\'dan takip edebilirsin.';
+    mesaj.textContent = YAZI.bultenTesekkur;
     form.reset();
   });
 }
@@ -355,10 +421,10 @@ function bultenFormu() {
     kutu.setAttribute('role', 'dialog');
     kutu.setAttribute('aria-modal', 'true');
     kutu.innerHTML = `
-      <button class="lb-kapat" aria-label="Kapat">×</button>
-      <button class="lb-ok lb-geri" aria-label="Önceki fotoğraf">‹</button>
+      <button class="lb-kapat" aria-label="${YAZI.kapat}">×</button>
+      <button class="lb-ok lb-geri" aria-label="${YAZI.onceki}">‹</button>
       <figure class="lb-govde"><img alt=""><figcaption></figcaption></figure>
-      <button class="lb-ok lb-ileri" aria-label="Sonraki fotoğraf">›</button>
+      <button class="lb-ok lb-ileri" aria-label="${YAZI.sonraki}">›</button>
       <div class="lb-sayac"></div>`;
     document.body.appendChild(kutu);
     kutu.querySelector('.lb-kapat').onclick = kapat;
@@ -413,7 +479,7 @@ function bultenFormu() {
   const buton = form.querySelector('button[type="submit"]');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    buton.disabled = true; durum.className = 'form-durum'; durum.textContent = 'Gönderiliyor…';
+    buton.disabled = true; durum.className = 'form-durum'; durum.textContent = YAZI.gonderiliyor;
     try {
       const sure = new AbortController(); const zamanlayici = setTimeout(() => sure.abort(), 20000);
       const cevap = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: sure.signal });
@@ -422,10 +488,10 @@ function bultenFormu() {
       if (!cevap.ok || String(veri.success) === 'false') throw new Error(veri.message || 'hata');
       form.reset();
       durum.className = 'form-durum ok';
-      durum.textContent = 'Teşekkürler! Mesajınız bize ulaştı, 1–3 gün içinde dönüş yapacağız.';
+      durum.textContent = YAZI.gonderildi;
     } catch (hata) {
       durum.className = 'form-durum hata';
-      durum.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin ya da azerbaycanogrencicemiyeti@gmail.com adresine yazın.';
+      durum.textContent = YAZI.gonderilemedi;
     } finally { buton.disabled = false; }
   });
 })();

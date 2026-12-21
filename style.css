@@ -606,3 +606,13 @@ body.menu-acik { overflow: hidden; }
   .form-row { grid-template-columns: 1fr; }
   .contact-form { padding: 22px; }
 }
+
+/* Dil düğmesi (TR / AZ) */
+.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 36px; padding: 0 10px; margin-left: 0; border: 1.5px solid var(--cizgi); border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--metin); text-decoration: none; }
+.lang-switch:hover { border-color: var(--bordo); color: var(--bordo); }
+.lang-switch + .header-cta { margin-left: -12px; }
+.lang-mobile { display: none; }
+@media (max-width: 1024px) {
+  .site-header .lang-switch { margin-left: auto; }
+  .site-header .lang-switch ~ .menu-btn { margin-left: -16px; }
+}
