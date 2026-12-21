@@ -8,6 +8,7 @@
       "aciklama": "Dönemin ilk buluşması.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -18,6 +19,7 @@
       "aciklama": "Teleskopla gök gözlemi.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -28,6 +30,7 @@
       "aciklama": "Rehber anlatımlı, ücretsiz öğrenci gezisi.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -38,6 +41,7 @@
       "aciklama": "Açılış konuşmaları, tanıtım sunumu ve sahne gösterileri.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -48,6 +52,7 @@
       "aciklama": "Konuşmacı: Arzu Eyyubova (İÜ mezunu, Université Bordeaux Montaigne).",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -58,6 +63,7 @@
       "aciklama": "",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -68,6 +74,7 @@
       "aciklama": "",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -78,6 +85,7 @@
       "aciklama": "",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -88,6 +96,7 @@
       "aciklama": "İÜ Uluslararası Öğrenciler Kulübü ile birlikte; Türk dünyasının farklı toplulukları tek sahnede.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -98,6 +107,7 @@
       "aciklama": "İÜ Nevruz kutlamasında Azerbaycan standımız; Rektör standımızı ziyaret etti.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -108,6 +118,7 @@
       "aciklama": "",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -118,6 +129,7 @@
       "aciklama": "Yeni dönemin herkese açık tanışma buluşması.",
       "foto": "",
       "fotoAciklama": "",
+      "fotoNotu": "",
       "kayitLinki": ""
     },
     {
@@ -125,10 +137,11 @@
       "etiket": "MİLLİ GÜN",
       "tarih": "2026-12-26T20:00:00+03:00",
       "yer": "Kabataş İskelesi",
-      "aciklama": "",
-      "foto": "img/etkinlik-hemreylik.jpg",
-      "fotoAciklama": "Işıklı tekne Boğaz'da",
-      "kayitLinki": ""
+      "aciklama": "**Azerbaycan Öğrenci Cemiyeti** ve **Türkiye Azerbaycan Dernekleri Federasyonu (TADEF)** iş birliğiyle, Dünya Azerbaycanlılarının Dayanışma Günü ve Yeni Yıl vesilesiyle öğrencilere özel bir **Boğaz turu**nda bir araya geliyoruz.\n\nAkşam yemeği eşliğinde sahne ve eğlence programı, müzik ve İstanbul Boğazı'nın gece manzarası sizi bekliyor.\n\n**Program**\n\n20.00 Kabataş İskelesi'nde buluşma\n\n21.00 Denize açılış\n\n23.30 – 00.00 Dönüş\n\n**Güzergâh**\n\nKabataş, Dolmabahçe Sarayı, Çırağan Sarayı, Ortaköy Camii, 15 Temmuz Şehitler Köprüsü, Bebek, Rumeli Hisarı, Fatih Sultan Mehmet Köprüsü, Anadolu Hisarı, Beylerbeyi Sarayı, Kuzguncuk, Üsküdar, Kız Kulesi (uzaktan) ve Kabataş.\n\n**Katılım ücreti: 1000 TL**\n\nEtkinlik **yalnızca öğrencilere** açıktır ve **kontenjan sınırlıdır**. Kayıt formunu doldurduktan sonra ödeme ve katılım onayı için sizinle iletişime geçilecektir.",
+      "foto": "/img/etkinlik/hemreylik-bayram-gecesi-logolu.png",
+      "fotoAciklama": "Boğaz'da ışıklı tekne",
+      "fotoNotu": "",
+      "kayitLinki": "https://forms.gle/UgkMMbzUxEedsvJ99"
     }
   ]
 }
