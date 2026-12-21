@@ -53,7 +53,14 @@ collections:
                 buttons: [bold, italic, link, bulleted-list]
                 editor_components: []
                 hint: "Kısa tutun: ne, kimler için, ücretli mi, ne getirilmeli."
-              - { name: foto, label: "Fotoğraf", widget: image, required: false, hint: "Yatay fotoğraf. Yazı dolu afiş yerine gerçek fotoğraf tercih edin." }
+              - { name: foto, label: "Ana fotoğraf", widget: image, required: false, hint: "Kartta ve etkinlik sayfasının en üstünde görünür. Yatay fotoğraf en iyisi." }
               - { name: fotoAciklama, label: "Fotoğrafta ne var? (görme engelliler için)", widget: string, required: false }
               - { name: fotoNotu, label: "Fotoğraf notu", widget: string, required: false, hint: "Eski etkinlik fotoğrafıysa, ör. 'Fotoğraf: 2025 tanışma toplantımızdan'" }
+              - name: galeri
+                label: "Diğer fotoğraflar"
+                label_singular: "Fotoğraf"
+                widget: list
+                required: false
+                hint: "Etkinlik sayfasında yazının altında galeri olarak görünür. İstediğin kadar ekleyebilirsin."
+                field: { name: foto, label: "Fotoğraf", widget: image }
               - { name: kayitLinki, label: "Kayıt formu linki", widget: string, required: false, hint: "Google Form vb. Boş bırakılırsa 'Kayıt ol' butonu çıkmaz." }
