@@ -1,0 +1,4 @@
+/admin/*
+  Cache-Control: no-cache
+/*.json
+  Cache-Control: no-cache
