@@ -24,9 +24,26 @@
           "deger": "Alim Memmedov, Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu"
         }
       ],
-      "foto": "",
-      "fotoAciklama": "",
-      "galeri": []
+      "foto": "/img/haber/tanisma-kapak.jpg",
+      "fotoAciklama": "Tanışma toplantısında daire şeklinde oturan öğrenciler ve konuşma yapan bir üye",
+      "galeri": [
+        {
+          "foto": "/img/haber/tanisma-konsolos.jpg",
+          "aciklama": "Konsolos Sayın Alim Memmedov öğrencilerimizle sohbet ederken"
+        },
+        {
+          "foto": "/img/haber/tanisma-mafya-1.jpg",
+          "aciklama": "Mafya oyunumuzdan"
+        },
+        {
+          "foto": "/img/haber/tanisma-mafya-2.jpg",
+          "aciklama": "Mafya oyunumuzdan"
+        },
+        {
+          "foto": "/img/haber/tanisma-yonetim-kurulu.jpg",
+          "aciklama": "Yönetim kurulu ekibimiz"
+        }
+      ]
     },
     {
       "baslik": "Kara Harp Okulu mezunlarımız",
