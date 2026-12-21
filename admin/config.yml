@@ -53,7 +53,7 @@ collections:
                 buttons: [bold, italic, link, bulleted-list]
                 editor_components: []
                 hint: "Kısa tutun: ne, kimler için, ücretli mi, ne getirilmeli."
-              - { name: foto, label: "Ana fotoğraf", widget: image, required: false, hint: "Kartta ve etkinlik sayfasının en üstünde görünür. Yatay fotoğraf en iyisi." }
+              - { name: foto, label: "Ana fotoğraf", widget: image, required: false, hint: "Kartta ve etkinlik sayfasının en üstünde görünür. Yatay fotoğraf en iyisi. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)" }
               - { name: fotoAciklama, label: "Fotoğrafta ne var? (görme engelliler için)", widget: string, required: false }
               - { name: fotoNotu, label: "Fotoğraf notu", widget: string, required: false, hint: "Eski etkinlik fotoğrafıysa, ör. 'Fotoğraf: 2025 tanışma toplantımızdan'" }
               - name: galeri
@@ -61,7 +61,7 @@ collections:
                 label_singular: "Fotoğraf"
                 widget: list
                 required: false
-                hint: "Etkinlik sayfasında yazının altında galeri olarak görünür. Sırayı değiştirmek için fotoğrafı tutup sürükle ya da ↑ ↓ oklarını kullan."
+                hint: "Etkinlik sayfasında yazının altında galeri olarak görünür. Sırayı değiştirmek için fotoğrafı tutup sürükle ya da ↑ ↓ oklarını kullan. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)"
                 summary: "{{fields.aciklama}}"
                 fields:
                   - { name: foto, label: "Fotoğraf", widget: image }
@@ -108,14 +108,14 @@ collections:
                 fields:
                   - { name: baslik, label: "Başlık", widget: string, hint: "Tarih, Saat, Yer, Konuk…" }
                   - { name: deger, label: "Bilgi", widget: string }
-              - { name: foto, label: "Ana fotoğraf", widget: image, required: false }
+              - { name: foto, label: "Ana fotoğraf", widget: image, required: false, hint: "Haberin en üstünde ve kartta görünür. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)" }
               - { name: fotoAciklama, label: "Fotoğrafta ne var? (görme engelliler için)", widget: string, required: false }
               - name: galeri
                 label: "Diğer fotoğraflar"
                 label_singular: "Fotoğraf"
                 widget: list
                 required: false
-                hint: "Haber sayfasında metnin altında galeri olarak görünür. Sırayı değiştirmek için fotoğrafı tutup sürükle ya da ↑ ↓ oklarını kullan."
+                hint: "Haber sayfasında metnin altında galeri olarak görünür. Sırayı değiştirmek için fotoğrafı tutup sürükle ya da ↑ ↓ oklarını kullan. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)"
                 summary: "{{fields.aciklama}}"
                 fields:
                   - { name: foto, label: "Fotoğraf", widget: image }

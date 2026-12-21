@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fotoğraf kırp · AÖC paneli</title>
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f3ee; color: #222; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p.not { color: #666; margin: 0 0 20px; line-height: 1.5; }
+  .adim { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .adim b { display: block; margin-bottom: 10px; }
+  .oranlar button, .indir { border: 1px solid #ccc; background: #fff; border-radius: 8px; padding: 8px 14px; margin: 0 6px 6px 0; cursor: pointer; font-size: 15px; }
+  .oranlar button.secili { background: #0b6e4f; color: #fff; border-color: #0b6e4f; }
+  .indir { background: #0b6e4f; color: #fff; border-color: #0b6e4f; font-size: 16px; padding: 10px 18px; }
+  .indir:disabled { opacity: .4; cursor: default; }
+  #alan { max-height: 70vh; }
+  #alan img { display: block; max-width: 100%; }
+  a { color: #0b6e4f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fotoğraf kırp</h1>
+  <p class="not">Fotoğrafı burada kırp, bilgisayarına/telefonuna indir, sonra paneldeki fotoğraf alanına o indirdiğin dosyayı yükle. Fotoğraf hiçbir yere gönderilmez, her şey senin cihazında olur.<br><a href="/admin/">← Panele dön</a></p>
+
+  <div class="adim"><b>1. Fotoğrafı seç</b><input type="file" id="dosya" accept="image/*"></div>
+
+  <div class="adim"><b>2. Oranı seç ve çerçeveyi kaydır</b>
+    <div class="oranlar">
+      <button data-oran="1.3333" class="secili">4:3 yatay (sitede en iyisi)</button>
+      <button data-oran="1.7778">16:9 geniş</button>
+      <button data-oran="1">1:1 kare</button>
+      <button data-oran="0.75">3:4 dikey</button>
+      <button data-oran="NaN">Serbest</button>
+    </div>
+    <div id="alan"><p class="not">Önce fotoğraf seç.</p></div>
+  </div>
+
+  <div class="adim"><b>3. İndir, sonra panelde yükle</b>
+    <button class="indir" id="indir" disabled>Kırpılmış fotoğrafı indir</button>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script>
+  let kirpici = null, oran = 4 / 3, ad = 'foto';
+  const alan = document.getElementById('alan'), indir = document.getElementById('indir');
+  document.getElementById('dosya').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    ad = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'foto';
+    const img = new Image();
+    img.src = URL.createObjectURL(f);
+    alan.innerHTML = ''; alan.appendChild(img);
+    if (kirpici) kirpici.destroy();
+    kirpici = new Cropper(img, { aspectRatio: oran, viewMode: 1, autoCropArea: 1 });
+    indir.disabled = false;
+  });
+  document.querySelectorAll('.oranlar button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.oranlar button').forEach((x) => x.classList.remove('secili'));
+    b.classList.add('secili');
+    oran = parseFloat(b.dataset.oran);
+    if (kirpici) kirpici.setAspectRatio(oran);
+  }));
+  indir.addEventListener('click', () => {
+    if (!kirpici) return;
+    const c = kirpici.getCroppedCanvas({ maxWidth: 1800, maxHeight: 1800, imageSmoothingQuality: 'high' });
+    c.toBlob((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = ad + '-kirpik.jpg';
+      a.click();
+    }, 'image/jpeg', 0.85);
+  });
+</script>
+</body>
+</html>
