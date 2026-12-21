@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   yaklasanEtkinlikler();
   etkinlikSayfasi();
   etkinlikDetay();
+  haberListeleri();
+  haberDetay();
   bultenFormu();
   const yil = document.getElementById('yil');
   if (yil) yil.textContent = new Date().getFullYear();
@@ -225,6 +227,79 @@ function slug(s) {
   const tr = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', ə: 'e', İ: 'i' };
   return String(s).toLowerCase().replace(/[çğıöşüəİ]/g, (c) => tr[c] || c)
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/* ---------- Haberler ----------
+   Haberler haberler.json dosyasında durur; yönetim paneli (siteadresi/admin) yazar.
+   Ana sayfa: en yeni 3 haber. Haberler sayfası: hepsi. Tek haber: haber?h=... */
+async function haberleriGetir() {
+  const cevap = await fetch('haberler.json', { cache: 'no-cache' });
+  const veri = await cevap.json();
+  return (veri.haberler || [])
+    .filter((h) => h && h.baslik && h.tarih)
+    .map((h) => {
+      const t = String(h.tarih);
+      const sadeceAy = /^\d{4}-\d{2}$/.test(t); // gün bilinmiyorsa "2026-11" yazılabilir
+      const d = new Date(t.includes('T') ? t : (sadeceAy ? t + '-01' : t) + 'T12:00:00+03:00');
+      return { ...h, d, sadeceAy, id: h.id || slug(h.baslik + '-' + String(h.tarih).slice(0, 10)) };
+    })
+    .filter((h) => !isNaN(h.d))
+    .sort((a, b) => b.d - a.d);
+}
+
+function haberTarihi(d, sadeceAy = false) {
+  return `${sadeceAy ? '' : d.getDate() + ' '}${AYLAR_KUCUK[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function haberKart(h) {
+  return `
+    <a class="news-card" href="haber?h=${encodeURIComponent(h.id)}">
+      ${h.foto ? `<img src="${esc(h.foto)}" alt="${esc(h.fotoAciklama || '')}" loading="lazy">` : '<div class="news-nophoto" aria-hidden="true"></div>'}
+      <p class="news-meta"><span class="news-tag">${esc(h.etiket || 'HABER')}</span><span>${haberTarihi(h.d, h.sadeceAy)}</span></p>
+      <h3>${esc(h.baslik)}</h3>
+      ${h.ozet ? `<p>${esc(h.ozet)}</p>` : ''}
+    </a>`;
+}
+
+async function haberListeleri() {
+  const ana = document.getElementById('son-haberler');
+  const tum = document.getElementById('haber-listesi');
+  if (!ana && !tum) return;
+  try {
+    const hepsi = await haberleriGetir();
+    if (ana) ana.innerHTML = hepsi.slice(0, 3).map(haberKart).join('') || '<p class="empty-note">Yakında haberler burada.</p>';
+    if (tum) tum.innerHTML = hepsi.map(haberKart).join('') || '<p class="empty-note">Henüz haber eklenmedi.</p>';
+  } catch (hata) {
+    (ana || tum).innerHTML = '<p class="empty-note">Haberler şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+  }
+}
+
+async function haberDetay() {
+  const kutu = document.getElementById('haber-detay');
+  if (!kutu) return;
+  const id = new URLSearchParams(location.search).get('h');
+  try {
+    const h = (await haberleriGetir()).find((x) => x.id === id);
+    if (!h) {
+      kutu.innerHTML = '<p class="empty-note">Bu haber bulunamadı. <a href="haberler">Tüm haberlere dön</a>.</p>';
+      return;
+    }
+    document.title = `${h.baslik} · Azerbaycan Öğrenci Cemiyeti`;
+    const bilgi = (h.bilgi || []).filter((b) => b && (b.baslik || b.deger));
+    const galeri = (h.galeri || []).map((g) => (typeof g === 'string' ? g : g && g.foto)).filter(Boolean);
+    kutu.innerHTML = `
+      <nav class="breadcrumb" aria-label="Konum"><a href="./">Ana sayfa</a> <span aria-hidden="true">/</span> <a href="haberler">Haberler</a> <span aria-hidden="true">/</span> <span>${esc(h.baslik)}</span></nav>
+      <span class="event-tag">${esc(h.etiket || 'HABER')}</span>
+      <h1 class="detail-title">${esc(h.baslik)}</h1>
+      <p class="detail-date"><time datetime="${esc(String(h.tarih).slice(0, 10))}">${haberTarihi(h.d, h.sadeceAy)}</time></p>
+      ${h.foto ? `<figure class="detail-photo"><img src="${esc(h.foto)}" alt="${esc(h.fotoAciklama || '')}"></figure>` : ''}
+      ${h.metin ? `<div class="event-text detail-text">${metin(h.metin)}</div>` : (h.ozet ? `<div class="event-text detail-text"><p>${esc(h.ozet)}</p></div>` : '')}
+      ${bilgi.length ? `<dl class="info-box">${bilgi.map((b) => `<div><dt>${esc(b.baslik || '')}</dt><dd>${esc(b.deger || '')}</dd></div>`).join('')}</dl>` : ''}
+      ${galeri.length ? `<div class="detail-gallery">${galeri.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+      <p class="detail-back"><a class="link-arrow" href="haberler">← Tüm haberler</a></p>`;
+  } catch (hata) {
+    kutu.innerHTML = '<p class="empty-note">Haber şu an yüklenemedi, lütfen sayfayı yenile.</p>';
+  }
 }
 
 function esc(s) {
