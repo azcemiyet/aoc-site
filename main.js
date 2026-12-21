@@ -313,7 +313,7 @@ function galeriHtml(galeri) {
   if (!galeri.length) return '';
   return `<div class="detail-gallery">${galeri.map((g) => `
     <figure>
-      <a href="${esc(g.foto)}" target="_blank" rel="noopener"><img src="${esc(g.foto)}" alt="${esc(g.aciklama)}" loading="lazy"></a>
+      <a href="${esc(g.foto)}" data-aciklama="${esc(g.aciklama)}"><img src="${esc(g.foto)}" alt="${esc(g.aciklama)}" loading="lazy"></a>
       ${g.aciklama ? `<figcaption>${esc(g.aciklama)}</figcaption>` : ''}
     </figure>`).join('')}</div>`;
 }
@@ -345,3 +345,62 @@ function bultenFormu() {
     form.reset();
   });
 }
+
+// Galeri: fotoğrafa basınca sayfada büyür (WhatsApp gibi), ← → ile geçilir.
+(function () {
+  let kutu, liste = [], i = 0, baslangicX = null;
+  function kur() {
+    kutu = document.createElement('div');
+    kutu.className = 'lightbox';
+    kutu.setAttribute('role', 'dialog');
+    kutu.setAttribute('aria-modal', 'true');
+    kutu.innerHTML = `
+      <button class="lb-kapat" aria-label="Kapat">×</button>
+      <button class="lb-ok lb-geri" aria-label="Önceki fotoğraf">‹</button>
+      <figure class="lb-govde"><img alt=""><figcaption></figcaption></figure>
+      <button class="lb-ok lb-ileri" aria-label="Sonraki fotoğraf">›</button>
+      <div class="lb-sayac"></div>`;
+    document.body.appendChild(kutu);
+    kutu.querySelector('.lb-kapat').onclick = kapat;
+    kutu.querySelector('.lb-geri').onclick = (e) => { e.stopPropagation(); git(-1); };
+    kutu.querySelector('.lb-ileri').onclick = (e) => { e.stopPropagation(); git(1); };
+    kutu.addEventListener('click', (e) => { if (e.target === kutu || e.target.classList.contains('lb-govde')) kapat(); });
+    kutu.addEventListener('touchstart', (e) => { baslangicX = e.touches[0].clientX; }, { passive: true });
+    kutu.addEventListener('touchend', (e) => {
+      if (baslangicX === null) return;
+      const fark = e.changedTouches[0].clientX - baslangicX;
+      if (Math.abs(fark) > 50) git(fark < 0 ? 1 : -1);
+      baslangicX = null;
+    });
+  }
+  function goster() {
+    const g = liste[i];
+    const img = kutu.querySelector('img');
+    img.src = g.href; img.alt = g.aciklama;
+    kutu.querySelector('figcaption').textContent = g.aciklama;
+    kutu.querySelector('.lb-sayac').textContent = liste.length > 1 ? `${i + 1} / ${liste.length}` : '';
+    kutu.querySelectorAll('.lb-ok').forEach((b) => { b.hidden = liste.length < 2; });
+  }
+  function git(adim) { i = (i + adim + liste.length) % liste.length; goster(); }
+  function ac(linkler, n) {
+    if (!kutu) kur();
+    liste = linkler.map((a) => ({ href: a.getAttribute('href'), aciklama: a.dataset.aciklama || '' }));
+    i = n; goster();
+    kutu.classList.add('acik');
+    document.body.style.overflow = 'hidden';
+  }
+  function kapat() { kutu.classList.remove('acik'); document.body.style.overflow = ''; }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.detail-gallery a');
+    if (!a) return;
+    e.preventDefault();
+    const linkler = [...a.closest('.detail-gallery').querySelectorAll('a')];
+    ac(linkler, linkler.indexOf(a));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!kutu || !kutu.classList.contains('acik')) return;
+    if (e.key === 'Escape') kapat();
+    if (e.key === 'ArrowRight') git(1);
+    if (e.key === 'ArrowLeft') git(-1);
+  });
+})();
