@@ -1,0 +1,59 @@
+# Azerbaycan Öğrenci Cemiyeti · yönetim paneli ayarları
+# Panel adresi: https://azcemiyet.pages.dev/admin
+# Panele girebilmek için GitHub'da "azcemiyet" organizasyonunun üyesi olmak gerekir.
+
+backend:
+  name: github
+  repo: azcemiyet/aoc-site
+  branch: main
+  base_url: https://azcemiyet.pages.dev   # alan adı alınınca burası da değişecek
+  commit_messages:
+    update: "Panel: {{collection}} güncellendi"
+
+locale: tr
+site_url: https://azcemiyet.pages.dev
+display_url: https://azcemiyet.pages.dev
+logo_url: /img/logo.png
+
+media_folder: img/etkinlik
+public_folder: img/etkinlik
+
+collections:
+  - name: etkinlikler
+    label: Etkinlikler
+    description: "Tarihi geçen etkinlik sitede kendiliğinden 'Geçmiş etkinlikler'e kayar; silmeye gerek yok. Ana sayfada en yakın 3 etkinlik görünür."
+    files:
+      - name: liste
+        label: Etkinlik listesi
+        file: etkinlikler.json
+        fields:
+          - name: etkinlikler
+            label: Etkinlikler
+            label_singular: Etkinlik
+            widget: list
+            add_to_top: true
+            summary: "{{fields.tarih | date('YYYY-MM-DD')}} · {{fields.baslik}}"
+            fields:
+              - { name: baslik, label: "Başlık", widget: string }
+              - name: etiket
+                label: Etiket
+                widget: select
+                default: BULUŞMA
+                options: ["BULUŞMA", "MİLLİ GÜN", "KÜLTÜR", "AKADEMİK", "GEZİ", "ANMA", "SPOR", "ATÖLYE"]
+              - name: tarih
+                label: "Tarih ve saat"
+                widget: datetime
+                format: "YYYY-MM-DD[T]HH:mm:ss[+03:00]"
+                hint: "Türkiye saatiyle başlangıç zamanı."
+              - { name: yer, label: "Yer", widget: string, hint: "Örnek: Kabataş İskelesi" }
+              - name: aciklama
+                label: "Açıklama"
+                widget: markdown
+                required: false
+                buttons: [bold, italic, link, bulleted-list]
+                editor_components: []
+                hint: "Kısa tutun: ne, kimler için, ücretli mi, ne getirilmeli."
+              - { name: foto, label: "Fotoğraf", widget: image, required: false, hint: "Yatay fotoğraf. Yazı dolu afiş yerine gerçek fotoğraf tercih edin." }
+              - { name: fotoAciklama, label: "Fotoğrafta ne var? (görme engelliler için)", widget: string, required: false }
+              - { name: fotoNotu, label: "Fotoğraf notu", widget: string, required: false, hint: "Eski etkinlik fotoğrafıysa, ör. 'Fotoğraf: 2025 tanışma toplantımızdan'" }
+              - { name: kayitLinki, label: "Kayıt formu linki", widget: string, required: false, hint: "Google Form vb. Boş bırakılırsa 'Kayıt ol' butonu çıkmaz." }
