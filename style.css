@@ -223,7 +223,7 @@ body.menu-acik { overflow: hidden; }
 .stat-label { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--gri); }
 
 /* Kartlar */
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 28px; }
 .card-grid > * { min-width: 0; }
 .empty-note { margin: 0; color: var(--gri); }
 
