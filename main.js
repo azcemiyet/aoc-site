@@ -278,7 +278,9 @@ function metin(s) {
   const satir = (t) => esc(t)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    // Site içi bağlantı, ör. [Haberin devamı →](haber?h=...) : aynı sekmede açılır
+    .replace(/\[([^\]]+)\]\(((?:etkinlik|haber|etkinlikler|haberler|hakkimizda|iletisim|yonetim-kurulu)(?:\.html)?(?:\?[^\s)]*)?)\)/g, '<a href="$2">$1</a>');
   return String(s).trim().split(/\n\s*\n/).map((p) => {
     const satirlar = p.split('\n');
     if (satirlar.every((l) => /^\s*[-*]\s+/.test(l))) {
