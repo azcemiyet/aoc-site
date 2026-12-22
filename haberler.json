@@ -1,11 +1,11 @@
 {
   "haberler": [
     {
-      "baslik": "Tanışma toplantısı",
-      "etiket": "ETKİNLİK NOTU",
+      "baslik": "Konsolos Alim Memmedov tanışma toplantımızda",
+      "etiket": "HABER",
       "tarih": "2026-12-13",
-      "ozet": "2026–27 döneminin ilk etkinliğinde 13 üniversiteden 50'ye yakın öğrenci ve mezunla bir araya geldik.",
-      "metin": "2026–27 döneminin ilk etkinliği olan tanışma toplantımızı 13 Aralık'ta Nevada Coffee Vezneciler'de gerçekleştirdik. 13 farklı üniversiteden 50'ye yakın öğrenci ve mezun bir araya geldi; eski dostlarla yeniden buluştuk, aramıza yeni katılanlarla tanıştık.\n\nToplantımıza Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu Sayın Alim Memmedov da katıldı. Sayın Memmedov öğrencilerimizle tek tek tanıştı, Türkiye'deki eğitim hayatına dair tavsiyelerini ve öğrencilerden beklentilerini paylaştı, sorularımızı yanıtladı.\n\nSohbetin ardından hep birlikte Mafya oynadık ve günü keyifli bir oyunla tamamladık.\n\nKatılan herkese teşekkür ederiz. Yeni dönemin etkinliklerinde yeniden buluşmak dileğiyle!",
+      "ozet": "Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu Alim Memmedov, 2026–27 döneminin ilk etkinliğinde öğrencilerimizle bir araya geldi.",
+      "metin": "Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu Sayın Alim Memmedov, 13 Aralık'ta Nevada Coffee Vezneciler'de düzenlediğimiz tanışma toplantımıza katıldı.\n\nSayın Memmedov öğrencilerimizle tek tek tanıştı, Türkiye'deki eğitim hayatına dair tavsiyelerini ve öğrencilerden beklentilerini paylaştı, sorularımızı yanıtladı.\n\nDeğerli ziyaretleri ve öğrencilerimize gösterdikleri ilgi için Sayın Memmedov'a teşekkür ederiz.\n\nToplantıdan diğer kareler için: [Tanışma toplantısı etkinlik sayfası →](etkinlik?e=tanisma-toplantisi-2026-12-13)",
       "bilgi": [
         {
           "baslik": "Tarih",
@@ -32,35 +32,14 @@
           "degerAz": "Alim Məmmədov, Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu"
         }
       ],
-      "foto": "/img/haber/tanisma-kapak.jpg",
-      "fotoAciklama": "Tanışma toplantısında daire şeklinde oturan öğrenciler ve konuşma yapan bir üye",
-      "galeri": [
-        {
-          "foto": "/img/haber/tanisma-konsolos.jpg",
-          "aciklama": "Konsolos Sayın Alim Memmedov öğrencilerimizle sohbet ederken",
-          "aciklamaAz": "Konsul cənab Alim Məmmədov tələbələrimizlə söhbət edərkən"
-        },
-        {
-          "foto": "/img/haber/tanisma-mafya-1.jpg",
-          "aciklama": "Mafya oyunumuzdan",
-          "aciklamaAz": "Mafiya oyunumuzdan"
-        },
-        {
-          "foto": "/img/haber/tanisma-mafya-2.jpg",
-          "aciklama": "Mafya oyunumuzdan",
-          "aciklamaAz": "Mafiya oyunumuzdan"
-        },
-        {
-          "foto": "/img/haber/tanisma-yonetim-kurulu.jpg",
-          "aciklama": "Yönetim kurulu ekibimiz",
-          "aciklamaAz": "İdarə heyəti komandamız"
-        }
-      ],
+      "foto": "/img/haber/tanisma-konsolos.jpg",
+      "fotoAciklama": "Konsolos Alim Memmedov öğrencilerimizle sohbet ederken",
+      "galeri": [],
       "az": {
-        "baslik": "Tanışlıq görüşü",
-        "ozet": "2026–27 tədris ilinin ilk tədbirində 13 universitetdən 50-yə yaxın tələbə və məzunla bir araya gəldik.",
-        "metin": "2026–27 tədris ilinin ilk tədbiri olan tanışlıq görüşümüzü 13 dekabrda Veznecilerdəki Nevada Coffee-də keçirdik. 13 müxtəlif universitetdən 50-yə yaxın tələbə və məzun bir araya gəldi; köhnə dostlarla yenidən görüşdük, aramıza yeni qoşulanlarla tanış olduq.\n\nGörüşümüzdə Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu cənab Alim Məmmədov da iştirak etdi. Cənab Məmmədov tələbələrimizlə bir-bir tanış oldu, Türkiyədəki təhsil həyatı ilə bağlı tövsiyələrini və tələbələrdən gözləntilərini bölüşdü, suallarımızı cavablandırdı.\n\nSöhbətdən sonra hamılıqla Mafiya oynadıq və günü əyləncəli bir oyunla başa vurduq.\n\nİştirak edən hər kəsə təşəkkür edirik. Yeni tədris ilinin tədbirlərində yenidən görüşmək ümidi ilə!",
-        "fotoAciklama": "Tanışlıq görüşündə dairəvi oturan tələbələr və çıxış edən bir üzv"
+        "baslik": "Konsul Alim Məmmədov tanışlıq görüşümüzdə",
+        "ozet": "Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu Alim Məmmədov 2026–27 tədris ilinin ilk tədbirində tələbələrimizlə görüşdü.",
+        "metin": "Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu cənab Alim Məmmədov 13 dekabrda Veznecilerdəki Nevada Coffee-də təşkil etdiyimiz tanışlıq görüşümüzdə iştirak etdi.\n\nCənab Məmmədov tələbələrimizlə bir-bir tanış oldu, Türkiyədəki təhsil həyatı ilə bağlı tövsiyələrini və tələbələrdən gözləntilərini bölüşdü, suallarımızı cavablandırdı.\n\nDəyərli ziyarətinə və tələbələrimizə göstərdiyi diqqətə görə cənab Məmmədova təşəkkür edirik.\n\nGörüşdən digər kadrlar üçün: [Tanışlıq görüşü tədbir səhifəsi →](etkinlik?e=tanisma-toplantisi-2026-12-13)",
+        "fotoAciklama": "Konsul Alim Məmmədov tələbələrimizlə söhbət edərkən"
       }
     },
     {
