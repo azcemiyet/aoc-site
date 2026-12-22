@@ -194,12 +194,23 @@
       "baslik": "Bahar pikniği",
       "etiket": "BULUŞMA",
       "tarih": "2026-05-31T12:00:00+03:00",
-      "yer": "Belgrad Ormanı",
-      "aciklama": "",
-      "foto": "",
+      "yer": "İBB Hacıosman Atatürk Kent Ormanı",
+      "aciklama": "Baharın gelişini Sarıyer'deki Atatürk Kent Ormanı'nın Derbent tarafında, hep birlikte açık havada karşıladık.\n\nGünümüz bol sohbet ve muhabbetle geçti. Birlikte yiyip içtik, voleybol ve Uno oynadık. Cemiyetimizin çalışmalarını ve önümüzdeki planlarımızı konuştuk. Birbirimizi daha yakından tanıdık, yeni arkadaşlıklar edindik.\n\nSamimi ve keyifli bir gün için katılan herkese teşekkür ederiz. Bir sonraki buluşmada görüşmek üzere!",
+      "foto": "/img/etkinlik/IMG-20260531-WA0016.jpg",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "galeri": [],
+      "galeri": [
+        {
+          "foto": "/img/etkinlik/20260531_144053.jpg",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/Screenshot_20260531_184444_Instagram.jpg",
+          "aciklama": "",
+          "aciklamaAz": ""
+        }
+      ],
       "kayitLinki": "",
       "az": {
         "baslik": "Bahar pikniki",
