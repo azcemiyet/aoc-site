@@ -36,7 +36,8 @@ const YAZI = AZ ? {
   haberHata: 'Xəbər hazırda yüklənmədi, zəhmət olmasa səhifəni yenilə.',
   epostaGecersiz: 'Zəhmət olmasa düzgün e-poçt ünvanı yaz.',
   kvkkIsaretle: 'Davam etmək üçün KVKK razılıq qutusunu işarələ.',
-  bultenTesekkur: 'Təşəkkürlər! Bülleten tezliklə başlayır; o vaxta qədər bizi Instagram-da izləyə bilərsən.',
+  bultenTesekkur: 'Təşəkkürlər, abunəliyin qeydə alındı! Bülleten ayda bir dəfə e-poçtuna gələcək.',
+  bultenHata: 'Abunəlik hazırda alınmadı. Zəhmət olmasa bir az sonra yenidən cəhd et.',
   kapat: 'Bağla', onceki: 'Əvvəlki foto', sonraki: 'Növbəti foto',
   gonderiliyor: 'Göndərilir…',
   gonderildi: 'Təşəkkürlər! Mesajınız bizə çatdı, 1–3 gün ərzində cavab verəcəyik.',
@@ -61,7 +62,8 @@ const YAZI = AZ ? {
   haberHata: 'Haber şu an yüklenemedi, lütfen sayfayı yenile.',
   epostaGecersiz: 'Lütfen geçerli bir e-posta adresi yaz.',
   kvkkIsaretle: 'Devam etmek için KVKK onay kutusunu işaretle.',
-  bultenTesekkur: 'Teşekkürler! Bülten çok yakında başlıyor; o zamana kadar Instagram\'dan takip edebilirsin.',
+  bultenTesekkur: 'Teşekkürler, aboneliğin alındı! Bülten ayda bir e-posta kutuna gelecek.',
+  bultenHata: 'Abonelik şu an alınamadı. Lütfen biraz sonra tekrar dene.',
   kapat: 'Kapat', onceki: 'Önceki fotoğraf', sonraki: 'Sonraki fotoğraf',
   gonderiliyor: 'Gönderiliyor…',
   gonderildi: 'Teşekkürler! Mesajınız bize ulaştı, 1–3 gün içinde dönüş yapacağız.',
@@ -394,12 +396,17 @@ function esc(s) {
 /* ---------- Bülten formu ----------
    Bülten servisi (ör. Google Form veya bir e-posta servisi) seçilene kadar
    form yalnızca kontrol yapar ve bilgi mesajı gösterir; hiçbir yere veri göndermez. */
+// E-bülten: e-posta adresi Brevo'daki "Cemiyet Bülteni aboneleri" listesine eklenir.
+// Adres Brevo > Marketing > Forms > "Web sitesi bülten formu" > Share > Simple HTML'deki form action'ıdır.
+const BULTEN_ADRESI = 'https://943a4a55.sibforms.com/serve/MUIFANeDLGYAlBG-dWUviee8nvVPskde0eD414Zdy5tHVlD6Vb5lby6nIhEGZIgadJTd_FWWNDkWB2uH3r5b8GyH-qle3ZKPbDWDtjEfTKvQRCmmaXZNUezu4Fi5vMiVnzlJ-tVuhxkbBugI4xT4bzJ3poKUmsY9lGW2GwdcQ-NI2No3j5nAnLX_hrw9nTdzRW46LSbLGIW4DkqCcA==';
+
 function bultenFormu() {
   const form = document.getElementById('bulten-formu');
   if (!form) return;
   const mesaj = document.getElementById('bulten-mesaj');
+  const buton = form.querySelector('button[type="submit"], button');
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.eposta.checkValidity()) {
       mesaj.textContent = YAZI.epostaGecersiz;
@@ -410,8 +417,27 @@ function bultenFormu() {
       mesaj.textContent = YAZI.kvkkIsaretle;
       return;
     }
-    mesaj.textContent = YAZI.bultenTesekkur;
-    form.reset();
+    const veri = new FormData();
+    veri.append('EMAIL', form.eposta.value.trim());
+    veri.append('email_address_check', '');
+    veri.append('locale', AZ ? 'az' : 'tr');
+    veri.append('html_type', 'simple');
+    if (buton) buton.disabled = true;
+    mesaj.textContent = YAZI.gonderiliyor;
+    try {
+      const sure = new AbortController();
+      const zamanlayici = setTimeout(() => sure.abort(), 20000);
+      const cevap = await fetch(BULTEN_ADRESI + '?isAjax=1', { method: 'POST', body: veri, signal: sure.signal });
+      clearTimeout(zamanlayici);
+      const sonuc = await cevap.json().catch(() => ({}));
+      if (!cevap.ok || sonuc.success === false) throw new Error('hata');
+      mesaj.textContent = YAZI.bultenTesekkur;
+      form.reset();
+    } catch (hata) {
+      mesaj.textContent = YAZI.bultenHata;
+    } finally {
+      if (buton) buton.disabled = false;
+    }
   });
 }
 
