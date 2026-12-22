@@ -32,9 +32,15 @@
           "degerAz": "Alim Məmmədov, Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu"
         }
       ],
-      "foto": "/img/haber/tanisma-konsolos.jpg",
+      "foto": "/img/haber/tanisma-konsolos-1.jpg",
       "fotoAciklama": "Konsolos Alim Memmedov öğrencilerimizle sohbet ederken",
-      "galeri": [],
+      "galeri": [
+        {
+          "foto": "/img/haber/tanisma-yonetim-kurulu.jpg",
+          "aciklama": "Sayın Alim Memmadov ve Yönetim Kurulu Ekibimiz",
+          "aciklamaAz": "Cənab Alim Məmmədov və İdarə Heyətimiz"
+        }
+      ],
       "az": {
         "baslik": "Konsul Alim Məmmədov tanışlıq görüşümüzdə",
         "ozet": "Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu Alim Məmmədov 2026–27 tədris ilinin ilk tədbirində tələbələrimizlə görüşdü.",
