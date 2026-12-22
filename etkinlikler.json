@@ -225,17 +225,33 @@
       "etiket": "BULUŞMA",
       "tarih": "2026-12-13T15:00:00+03:00",
       "yer": "Nevada Coffee Vezneciler",
-      "aciklama": "Yeni dönemin herkese açık tanışma buluşması.",
-      "foto": "",
-      "fotoAciklama": "",
+      "aciklama": "2026–27 döneminin ilk etkinliği olan tanışma toplantımızı 13 Aralık'ta Nevada Coffee Vezneciler'de gerçekleştirdik. 13 farklı üniversiteden 50'ye yakın öğrenci ve mezun bir araya geldi; eski dostlarla yeniden buluştuk, aramıza yeni katılanlarla tanıştık.\n\nToplantımıza Azerbaycan Cumhuriyeti İstanbul Başkonsolosluğu Konsolosu Sayın Alim Memmedov da katıldı ve öğrencilerimizle sohbet etti. [Haberin devamı →](haber?h=konsolos-alim-memmedov-tanisma-toplantimizda-2026-12-13)\n\nSohbetin ardından hep birlikte Mafya oynadık ve günü keyifli bir oyunla tamamladık.\n\nKatılan herkese teşekkür ederiz. Yeni dönemin etkinliklerinde yeniden buluşmak dileğiyle!",
+      "foto": "/img/etkinlik/tanisma-kapak.jpg",
+      "fotoAciklama": "Tanışma toplantısında Azerbaycan bayrağıyla toplu fotoğraf",
       "fotoNotu": "",
-      "galeri": [],
+      "galeri": [
+        {
+          "foto": "/img/etkinlik/tanisma-mafya-1.jpg",
+          "aciklama": "Mafya oyunumuzdan",
+          "aciklamaAz": "Mafiya oyunumuzdan"
+        },
+        {
+          "foto": "/img/etkinlik/tanisma-mafya-2.jpg",
+          "aciklama": "Mafya oyunumuzdan",
+          "aciklamaAz": "Mafiya oyunumuzdan"
+        },
+        {
+          "foto": "/img/etkinlik/tanisma-yonetim-kurulu.jpg",
+          "aciklama": "Yönetim kurulu ekibimiz",
+          "aciklamaAz": "İdarə heyəti komandamız"
+        }
+      ],
       "kayitLinki": "",
       "az": {
         "baslik": "Tanışlıq görüşü",
         "yer": "Nevada Coffee, Vezneciler",
-        "aciklama": "Yeni tədris ilinin hər kəsə açıq tanışlıq görüşü.",
-        "fotoAciklama": "",
+        "aciklama": "2026–27 tədris ilinin ilk tədbiri olan tanışlıq görüşümüzü 13 dekabrda Veznecilerdəki Nevada Coffee-də keçirdik. 13 müxtəlif universitetdən 50-yə yaxın tələbə və məzun bir araya gəldi; köhnə dostlarla yenidən görüşdük, aramıza yeni qoşulanlarla tanış olduq.\n\nGörüşümüzdə Azərbaycan Respublikasının İstanbuldakı Baş Konsulluğunun konsulu cənab Alim Məmmədov da iştirak etdi və tələbələrimizlə söhbət etdi. [Xəbərin davamı →](haber?h=konsolos-alim-memmedov-tanisma-toplantimizda-2026-12-13)\n\nSöhbətdən sonra hamılıqla Mafiya oynadıq və günü əyləncəli bir oyunla başa vurduq.\n\nİştirak edən hər kəsə təşəkkür edirik. Yeni tədris ilinin tədbirlərində yenidən görüşmək ümidi ilə!",
+        "fotoAciklama": "Tanışlıq görüşündə Azərbaycan bayrağı ilə toplu foto",
         "fotoNotu": ""
       }
     },
