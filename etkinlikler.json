@@ -50,16 +50,47 @@
       "etiket": "AKADEMİK",
       "tarih": "2025-11-28",
       "yer": "İÜ Fen Fakültesi, Astronomi ve Uzay Bilimleri Bölümü",
-      "aciklama": "Teleskopla gök gözlemi.",
-      "foto": "",
+      "aciklama": "İstanbul Üniversitesi Gözlemevi Uygulama ve Araştırma Merkezi'nin düzenlediği \"Gözlem Geceleri\" etkinliğinde cemiyet olarak Beyazıt'taki tarihi gözlemevinde buluştuk.&#10;&#10;Gecemiz planetaryum gösterimiyle başladı; yıldızlar ve galaksiler arasında büyüleyici bir sanal yolculuğa çıktık. Ardından İstanbul Üniversitesi Tarihi Gözlemevi'ni ve Gleissberg Astronomi Koleksiyonu'nu gezdik. Seval Taşdemir'in \"Bir Pikselde Bir Dünya: JWST'nin Ötegezegen Avı ve Keşifleri\" başlıklı sunumunu dinledik, hocalarımızdan evrenin sırlarını öğrendik.\n\nGecenin sonunda tarihi kubbedeki dev teleskoplarla gökyüzünü inceledik. Birlikte öğrenmek ve yıldızların altında uzay sohbetleri yapmak çok keyifliydi. Katılan tüm üyelerimize teşekkür ederiz!",
+      "foto": "/img/etkinlik/1000518142.webp",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "galeri": [],
+      "galeri": [
+        {
+          "foto": "/img/etkinlik/1000518137.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518141.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518140.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518137.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518139.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518138.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        }
+      ],
       "kayitLinki": "",
       "az": {
         "baslik": "Müşahidə gecəsi",
         "yer": "İÜ Elmlər Fakültəsi, Astronomiya və Kosmik Elmlər kafedrası",
-        "aciklama": "Teleskopla səma müşahidəsi.",
+        "aciklama": "İstanbul Universitetinin Rəsədxana Tətbiq və Tədqiqat Mərkəzinin təşkil etdiyi \"Müşahidə Gecələri\" tədbirində cəmiyyət olaraq Bəyazıtdakı tarixi rəsədxanada bir araya gəldik.&#10;&#10;Gecəmiz planetari nümayişi ilə başladı; ulduzlar və qalaktikalar arasında heyranedici virtual səyahətə çıxdıq. Daha sonra İstanbul Universitetinin Tarixi Rəsədxanasını və Gleissberg Astronomiya Kolleksiyasını gəzdik. Seval Taşdəmirin \"Bir pikseldə bir dünya: JWST-nin ekzoplanet ovu və kəşfləri\" adlı təqdimatını dinlədik, müəllimlərimizdən kainatın sirlərini öyrəndik.\n\nGecənin sonunda tarixi günbəzdəki nəhəng teleskoplarla səmanı müşahidə etdik. Birlikdə öyrənmək və ulduzların altında kosmos söhbətləri etmək çox xoş idi. İştirak edən bütün üzvlərimizə təşəkkür edirik!",
         "fotoAciklama": "",
         "fotoNotu": ""
       }
