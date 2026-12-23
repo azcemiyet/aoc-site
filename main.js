@@ -277,6 +277,8 @@ async function etkinlikDetay() {
 
 // Paneldeki açıklama alanı: **kalın**, *italik*, [link](adres), madde listesi ve paragraflar.
 function metin(s) {
+  // Telefondan yapıştırılan metinlerde satır sonu bazen "&#10;" yazısı olarak kalıyor; gerçek satır sonuna çevrilir.
+  s = String(s || '').replace(/&#(10|13);|&#x0?[aA];|&#x0?[dD];/g, '\n').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n');
   const satir = (t) => esc(t)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
