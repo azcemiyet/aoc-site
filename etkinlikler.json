@@ -191,10 +191,16 @@
       "tarih": "2026-03-16T18:00:00+03:00",
       "yer": "Avrasya Bir Vakfı",
       "aciklama": "Avrasya Bir Vakfı Gençlik Merkezi'nin davetiyle yönetim kurulumuz 16 Mart'ta iftar yemeğinde misafir edildi.\n\nAynı sofrada orucumuzu açtıktan sonra Gençlik Merkezi ile cemiyetimiz arasında yapılabilecek ortak çalışmaları konuştuk ve iş birliği fırsatları üzerine istişarede bulunduk.\n\nSıcak misafirperverlikleri ve Azerbaycanlı öğrencilere gösterdikleri ilgi için Avrasya Bir Vakfı'na teşekkür ederiz.",
-      "foto": "",
+      "foto": "/img/etkinlik/1000518179.jpg",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "galeri": [],
+      "galeri": [
+        {
+          "foto": "/img/etkinlik/1000518180.jpg",
+          "aciklama": "",
+          "aciklamaAz": ""
+        }
+      ],
       "kayitLinki": "",
       "az": {
         "baslik": "İftar gecəsi",
