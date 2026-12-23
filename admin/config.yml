@@ -1,18 +1,18 @@
 # Azerbaycan Öğrenci Cemiyeti · yönetim paneli ayarları
-# Panel adresi: https://azcemiyet.pages.dev/admin
+# Panel adresi: https://azcemiyet.org/admin (eski adres azcemiyet.pages.dev/admin de çalışır)
 # Panele girebilmek için GitHub'da "azcemiyet" organizasyonunun üyesi olmak gerekir.
 
 backend:
   name: github
   repo: azcemiyet/aoc-site
   branch: main
-  base_url: https://azcemiyet.pages.dev   # alan adı alınınca burası da değişecek
+  base_url: https://azcemiyet.org
   commit_messages:
     update: "Panel: {{collection}} güncellendi"
 
 locale: tr
-site_url: https://azcemiyet.pages.dev
-display_url: https://azcemiyet.pages.dev
+site_url: https://azcemiyet.org
+display_url: https://azcemiyet.org
 logo_url: /img/logo.png
 
 media_folder: img/etkinlik
