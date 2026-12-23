@@ -287,6 +287,9 @@ const handleAuth = async (request, env) => {
     client_id: GITHUB_CLIENT_ID,
     scope,
     state: csrfToken,
+    // AÖC: GitHub'a dönüş adresi, girişin başladığı alan adı olsun (azcemiyet.org veya pages.dev).
+    // Yoksa GitHub uygulamadaki ilk adrese döner ve diğer alan adında giriş başarısız olur.
+    redirect_uri: `${new URL(url).origin}/callback`,
   });
 
   const authURL = `https://${GITHUB_HOSTNAME}/login/oauth/authorize?${params.toString()}`;
@@ -329,7 +332,7 @@ const handleCallback = async (request, env) => {
     return outputError('MISCONFIGURED_CLIENT', env);
   }
 
-  const response = await requestToken({ code }, env);
+  const response = await requestToken({ code, redirect_uri: `${new URL(url).origin}/callback` }, env);
 
   if (!response) {
     return outputError('TOKEN_REQUEST_FAILED', env);
