@@ -5,11 +5,37 @@
       "etiket": "BULUŞMA",
       "tarih": "2025-10-31T18:00:00+03:00",
       "yer": "Nebula Cafe Restaurant",
-      "aciklama": "Dönemin ilk buluşması.",
-      "foto": "",
+      "aciklama": "Yeni kurulan cemiyetimizin ilk tanışma toplantısını 31 Ekim 2025'te Üniversite Mahallesi'ndeki Nebula Cafe Restaurant'ta gerçekleştirdik. İstanbul Üniversitesi'nde okuyan Azerbaycanlı öğrencileri ve Azerbaycan'a gönül vermiş arkadaşlarımızı ilk kez bir araya getirdiğimiz bu akşamda tanıştık, yeni arkadaşlıklar kurduk.&#10;&#10;Toplantıda cemiyetimizin önümüzdeki çalışmalarını birlikte konuştuk, istişarede bulunduk ve önerilerimizi birbirimizle paylaştık. Böylece yeni döneme enerjik bir başlangıç yaptık.&#10;&#10;Birlikte daha aktif, üretken ve dayanışma ruhuyla dolu bir dönem geçirmeyi hedefliyoruz. Katılan herkese teşekkür ederiz!",
+      "foto": "/img/etkinlik/1000518124.webp",
       "fotoAciklama": "",
       "fotoNotu": "",
-      "galeri": [],
+      "galeri": [
+        {
+          "foto": "/img/etkinlik/1000518128.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518129.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518127.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518130.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        },
+        {
+          "foto": "/img/etkinlik/1000518125.webp",
+          "aciklama": "",
+          "aciklamaAz": ""
+        }
+      ],
       "kayitLinki": "",
       "az": {
         "baslik": "Tanışlıq görüşü",
