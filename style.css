@@ -623,3 +623,19 @@ body.menu-acik { overflow: hidden; }
   .site-header .lang-menu { margin-left: auto; }
   .site-header .lang-menu ~ .menu-btn { margin-left: -12px; }
 }
+
+/* ============ MİSYON VE İLKELER (25 Aralık 2026) ============ */
+.mission-single { grid-template-columns: 1fr; max-width: 1000px; }
+.mission-more { display: inline-block; margin-top: 24px; color: var(--kirmizi); }
+.who-more { margin: 20px 0 0; font-size: 17px; }
+.who-more .link-arrow { color: var(--kirmizi); }
+.mv-hero { padding-bottom: 8px; }
+.page-jumps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.page-jumps a { padding: 8px 20px; border: 1px solid var(--cizgi); border-radius: 999px; background: #fff; font-weight: 700; font-size: 15px; color: var(--metin); text-decoration: none; }
+.page-jumps a:hover { border-color: var(--kirmizi); color: var(--kirmizi); }
+.mv-block { scroll-margin-top: 96px; }
+#vizyon, #ilkeler { scroll-margin-top: 96px; }
+.mv-block .who-lead { font-size: 19px; line-height: 1.8; }
+.principles .values-grid { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 40px; }
+.principles .value { border-top: 3px solid var(--kirmizi); padding-top: 20px; }
+.principles .value p { font-size: 16px; line-height: 1.7; }
