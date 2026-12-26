@@ -664,3 +664,8 @@ body.menu-acik { overflow: hidden; }
 .logo-teaser .link-arrow { color: var(--kirmizi); }
 .logo-page { padding-top: 40px; }
 .logo-page .logo-story-intro p:not(.eyebrow):first-child { margin-top: 0; }
+
+/* logo dairesi: görsel dairenin tamamını kaplar (26 Aralık 2026) */
+.logo-story-mark { overflow: hidden; }
+.logo-story-mark img, .logo-teaser .logo-story-mark img { width: 100%; height: 100%; }
+@media (max-width: 640px) { .logo-story-mark img { width: 100%; } }
