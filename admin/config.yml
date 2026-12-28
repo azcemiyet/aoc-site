@@ -147,3 +147,54 @@ collections:
                   - { name: ozet, label: "Kart xülasəsi", widget: text, required: false }
                   - { name: metin, label: "Xəbər mətni", widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
                   - { name: fotoAciklama, label: "Fotoda nə var? (görmə məhdudiyyətli şəxslər üçün)", widget: string, required: false }
+
+  - name: yonetim
+    label: Yönetim kurulu
+    description: "Her yıl yeni dönem ekle ve 'Güncel dönem' işaretini ona taşı. Eski dönemi silme: sitede kendiliğinden 'geçmiş dönemler' arşivine geçer (fotoğraf, ad ve görev görünür; iletişim bağlantıları gizlenir)."
+    files:
+      - name: liste
+        label: Dönemler
+        file: yonetim.json
+        media_folder: /img/yonetim
+        public_folder: /img/yonetim
+        fields:
+          - name: donemler
+            label: Dönemler
+            label_singular: Dönem
+            widget: list
+            add_to_top: true
+            summary: "{{fields.donem}} {{fields.etiket}}"
+            fields:
+              - { name: donem, label: "Dönem", widget: string, hint: "Örnek: 2027-28" }
+              - { name: guncel, label: "Güncel dönem", widget: boolean, default: false, hint: "Yalnız bir dönemde açık olsun. Sayfa ilk açıldığında bu dönem görünür." }
+              - { name: etiket, label: "Dönem adı (isteğe bağlı)", widget: string, required: false, hint: "Örnek: Kurucu kurul" }
+              - { name: etiketAz, label: "🇦🇿 Dövrün adı", widget: string, required: false }
+              - { name: not, label: "Kısa not (geçmiş dönemde başlığın altında)", widget: string, required: false }
+              - { name: notAz, label: "🇦🇿 Qısa qeyd", widget: string, required: false }
+              - name: uyeler
+                label: Üyeler
+                label_singular: Üye
+                widget: list
+                summary: "{{fields.ad}} · {{fields.gorev}}"
+                hint: "Sitede bu sırayla görünür. Sürükleyerek sırayı değiştirebilirsin."
+                fields:
+                  - { name: ad, label: "Ad Soyad (Türkçe yazım)", widget: string }
+                  - { name: adAz, label: "🇦🇿 Ad Soyad (Azərbaycanca yazım)", widget: string, required: false }
+                  - { name: gorev, label: "Görev", widget: string, hint: "Örnek: Yönetim Kurulu Üyesi, Sosyal Medya Sorumlusu" }
+                  - { name: gorevAz, label: "🇦🇿 Vəzifə", widget: string, required: false }
+                  - { name: birim, label: "Birim / departman", widget: string, required: false }
+                  - { name: birimAz, label: "🇦🇿 Bölmə / departament", widget: string, required: false }
+                  - { name: baskan, label: "Başkan", widget: boolean, default: false, hint: "Güncel dönemde başkan büyük bantta gösterilir; geçmiş dönemde başta yer alır." }
+                  - { name: denetim, label: "Denetim kurulu", widget: boolean, default: false }
+                  - { name: foto, label: "Fotoğraf", widget: image, required: false, hint: "Dikey portre (4:5). Yoksa ad-soyad baş harfleri görünür. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)" }
+                  - { name: okul, label: "Üniversite", widget: string, required: false }
+                  - { name: okulAz, label: "🇦🇿 Universitet", widget: string, required: false }
+                  - { name: bolum, label: "Bölüm ve sınıf", widget: string, required: false, hint: "Örnek: Tıp, 6. sınıf" }
+                  - { name: bolumAz, label: "🇦🇿 İxtisas və kurs", widget: string, required: false }
+                  - { name: ek, label: "Ek bilgi", widget: string, required: false }
+                  - { name: ekAz, label: "🇦🇿 Əlavə məlumat", widget: string, required: false }
+                  - { name: memleket, label: "Memleket", widget: string, required: false }
+                  - { name: memleketAz, label: "🇦🇿 Doğulduğu yer", widget: string, required: false }
+                  - { name: linkedin, label: "LinkedIn linki", widget: string, required: false, hint: "Yalnız güncel dönemde görünür." }
+                  - { name: instagram, label: "Instagram kullanıcı adı", widget: string, required: false }
+                  - { name: eposta, label: "E-posta", widget: string, required: false }
