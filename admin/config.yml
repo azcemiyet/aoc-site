@@ -186,6 +186,9 @@ collections:
                   - { name: birimAz, label: "🇦🇿 Bölmə / departament", widget: string, required: false }
                   - { name: baskan, label: "Başkan", widget: boolean, default: false, hint: "Güncel dönemde başkan büyük bantta gösterilir; geçmiş dönemde başta yer alır." }
                   - { name: denetim, label: "Denetim kurulu", widget: boolean, default: false }
+                  - { name: vitrin, label: "Geçmiş dönemde büyük göster", widget: boolean, default: false, hint: "Geçmiş dönemde yalnız bir kişide açık olsun; o kişi fotoğraf ve kısa yazıyla bej bantta gösterilir." }
+                  - { name: yazi, label: "Kısa yazı (büyük gösterilen kişi için)", widget: text, required: false, hint: "Paragrafları boş satırla ayır." }
+                  - { name: yaziAz, label: "🇦🇿 Qısa mətn", widget: text, required: false }
                   - { name: foto, label: "Fotoğraf", widget: image, required: false, hint: "Dikey portre (4:5). Yoksa ad-soyad baş harfleri görünür. Kırpmak için: [Fotoğraf kırpma aracı](/admin/kirp.html)" }
                   - { name: okul, label: "Üniversite", widget: string, required: false }
                   - { name: okulAz, label: "🇦🇿 Universitet", widget: string, required: false }
