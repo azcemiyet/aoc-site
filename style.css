@@ -683,3 +683,26 @@ body.menu-acik { overflow: hidden; }
 .legal a { color: var(--kirmizi); }
 .consent-note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--bej); }
 .consent-note a { color: #fff; }
+
+/* ============ YÖNETİM KURULU DÖNEMLERİ (28 Aralık 2026) ============ */
+.donem-sekme { display: flex; gap: 10px; margin-top: 36px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.donem-sekme::-webkit-scrollbar { display: none; }
+.donem-sekme a { flex: none; padding: 10px 20px; border: 1px solid var(--cizgi); border-radius: 999px; background: #fff; font-weight: 700; font-size: 15px; color: var(--metin); text-decoration: none; white-space: nowrap; }
+.donem-sekme a small { font-size: 13px; font-weight: 600; color: var(--gri); }
+.donem-sekme a:hover { border-color: var(--bordo); }
+.donem-sekme a[aria-current="page"] { background: var(--bordo); border-color: var(--bordo); color: #fff; }
+.donem-sekme a[aria-current="page"] small { color: var(--bej-vurgu); }
+.board-hero { padding-bottom: 40px; }
+.board-stats { margin-top: 0; margin-bottom: 56px; }
+.yonetim-yukleniyor { padding-top: 40px; padding-bottom: 80px; color: var(--gri); }
+.member-unit { margin: 4px 0 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.member-links { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
+.pres .member-links { font-size: 15px; }
+.past-term { padding-top: 24px; }
+.past-note { margin: 14px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--gri); }
+.team-past { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px; }
+.member.is-past .member-photo { aspect-ratio: 1 / 1; border-radius: 50%; max-width: 168px; }
+.member.is-past .member-photo span { font-size: 44px; }
+.member.is-past h3 { font-size: 19px; }
+@media (max-width: 1024px) { .team-past { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .team-past { grid-template-columns: repeat(2, minmax(0, 1fr)); } .member.is-past .member-photo { max-width: 128px; } }

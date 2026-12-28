@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   etkinlikDetay();
   haberListeleri();
   haberDetay();
+  yonetimSayfasi();
   bultenFormu();
   document.querySelectorAll('[data-dil]').forEach((a) => { a.href = a.getAttribute('href') + location.search; });
   dilMenusu();
@@ -547,4 +548,76 @@ function dilMenusu() {
     document.addEventListener('click', (e) => { if (!m.contains(e.target)) kapat(); });
     m.addEventListener('keydown', (e) => { if (e.key === 'Escape') { kapat(); btn.focus(); } });
   });
+}
+
+
+/* ---------- Yönetim kurulu (yonetim.json) ----------
+   Her dönem bir kayıt. "guncel" işaretli dönem tam görünür (başkan bandı + kartlar),
+   geçmiş dönemler sade arşiv görünümünde (iletişim bağlantısı yok). Yeni yıl: panelde
+   yeni dönem ekle, "güncel" işaretini ona taşı; eski dönem kendiliğinden arşive geçer. */
+async function yonetimSayfasi() {
+  const kutu = document.getElementById('yonetim');
+  if (!kutu) return;
+  const T = AZ
+    ? { guncel: 'güncel', ekip: 'KOMANDAMIZ', uyeler: 'İdarə heyətinin <em>üzvləri</em>', baskan: 'İDARƏ HEYƏTİNİN SƏDRİ', kisi: 'könüllü', uni: 'universitet', baslik: 'İDARƏ HEYƏTİ', arsiv: 'DÖVR', kurul: 'heyəti', hata: 'İdarə heyəti hazırda yüklənmədi.' }
+    : { guncel: 'güncel', ekip: 'EKİBİMİZ', uyeler: 'Yönetim kurulu <em>üyelerimiz</em>', baskan: 'YÖNETİM KURULU BAŞKANI', kisi: 'gönüllü', uni: 'üniversite', baslik: 'YÖNETİM KURULU', arsiv: 'DÖNEM', kurul: 'kurulu', hata: 'Yönetim kurulu şu an yüklenemedi.' };
+  let veri;
+  try { veri = await (await fetch(KOK + 'yonetim.json', { cache: 'no-cache' })).json(); }
+  catch (e) { kutu.innerHTML = `<p class="container yonetim-yukleniyor">${T.hata}</p>`; return; }
+  const donemler = (veri.donemler || []).slice().sort((a, b) => (b.donem || '').localeCompare(a.donem || ''));
+  if (!donemler.length) return;
+  const guncel = donemler.find((d) => d.guncel) || donemler[0];
+  const istenen = new URLSearchParams(location.search).get('donem');
+  let secili = donemler.find((d) => d.donem === istenen) || guncel;
+  const x = (o, k) => (AZ && o[k + 'Az']) || o[k] || '';
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dash = (t) => t.replace(/-/g, '–');
+  const harf = (ad) => { const p = ad.trim().split(/\s+/); return ((p[0] || '')[0] || '') + (p.length > 1 ? p[p.length - 1][0] : ''); };
+  const ev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const foto = (u, i, cls = '') => {
+    const ad = x(u, 'ad');
+    const ic = u.foto ? `<img src="${esc(yol(u.foto))}" alt="${esc(ad)}" loading="lazy">` : `<span aria-hidden="true">${esc(harf(ad).toLocaleUpperCase('tr'))}</span>`;
+    return `<div class="member-photo ${cls} bg${i % 3}">${ic}</div>`;
+  };
+  const baglantilar = (u) => {
+    const l = [];
+    if (u.linkedin) l.push(`<a href="${esc(u.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+    if (u.instagram) l.push(`<a href="https://instagram.com/${esc(u.instagram.replace(/^@/, ''))}" target="_blank" rel="noopener">Instagram</a>`);
+    if (u.eposta) l.push(`<a href="mailto:${esc(u.eposta)}">${AZ ? 'E-poçt' : 'E-posta'}</a>`);
+    return l.length ? `<p class="member-links">${l.join(' · ')}</p>` : '';
+  };
+  const bilgi = (u, tam) => [
+    x(u, 'okul') && `<p class="member-uni">${esc(x(u, 'okul'))}</p>`,
+    x(u, 'bolum') && `<p class="member-dept">${esc(x(u, 'bolum'))}</p>`,
+    tam && x(u, 'ek') && `<p class="member-extra">${esc(x(u, 'ek'))}</p>`,
+    tam && x(u, 'memleket') && `<p class="member-home">${ev}${esc(x(u, 'memleket'))}</p>`,
+    tam ? baglantilar(u) : '',
+  ].filter(Boolean).join('');
+  const kart = (u, i, tam) => `<article class="member${tam ? '' : ' is-past'}">${foto(u, i)}
+      <p class="member-role${u.denetim ? ' is-audit' : ''}">${esc(x(u, 'gorev').toLocaleUpperCase(AZ ? 'az' : 'tr'))}</p>
+      <h3>${esc(x(u, 'ad'))}</h3>${x(u, 'birim') ? `<p class="member-unit">${esc(x(u, 'birim'))}</p>` : ''}${bilgi(u, tam)}</article>`;
+
+  function ciz() {
+    const d = secili, tam = d === guncel, uy = d.uyeler || [];
+    document.getElementById('donem-eyebrow').textContent = `${T.baslik} · ${dash(d.donem)}`;
+    const nav = document.getElementById('donem-sekme');
+    nav.innerHTML = donemler.map((o) => `<a href="?donem=${encodeURIComponent(o.donem)}" data-donem="${esc(o.donem)}"${o === d ? ' aria-current="page"' : ''}>${dash(esc(o.donem))}${o === guncel ? ` <small>· ${T.guncel}</small>` : ''}${x(o, 'etiket') ? ` <small>· ${esc(x(o, 'etiket'))}</small>` : ''}</a>`).join('');
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); secili = donemler.find((o) => o.donem === a.dataset.donem); history.replaceState(null, '', a.href); ciz();
+      document.querySelectorAll('[data-dil]').forEach((l) => { l.href = l.getAttribute('href').split('?')[0] + location.search; });
+    }));
+    const unis = new Set(uy.map((u) => u.okul).filter(Boolean));
+    let h = '';
+    if (tam) {
+      const b = uy.find((u) => u.baskan), digerleri = uy.filter((u) => u !== b);
+      h += `<div class="container"><div class="board-stats"><div><span class="board-num">${uy.length}</span><span class="board-label">${T.kisi}</span></div>${unis.size ? `<div><span class="board-num">${unis.size}</span><span class="board-label">${T.uni}</span></div>` : ''}</div></div>`;
+      if (b) h += `<section class="band-bej"><div class="hali-serit" aria-hidden="true"></div><div class="container pres">${foto(b, 1, 'pres-photo')}<div class="pres-text"><p class="eyebrow">${T.baskan}</p><h2>${esc(x(b, 'ad'))}</h2>${x(b, 'okul') ? `<p class="pres-uni">${esc(x(b, 'okul'))}</p>` : ''}${x(b, 'bolum') ? `<p class="pres-dept">${esc(x(b, 'bolum'))}</p>` : ''}${x(b, 'memleket') ? `<p class="member-home">${ev}${esc(x(b, 'memleket'))}</p>` : ''}${baglantilar(b)}</div></div><div class="hali-serit" aria-hidden="true"></div></section>`;
+      h += `<section class="container section"><p class="eyebrow">${T.ekip}</p><h2 class="section-title">${T.uyeler}</h2><div class="team">${digerleri.map((u, i) => kart(u, i, true)).join('')}</div></section>`;
+    } else {
+      const sirali = uy.filter((u) => u.baskan).concat(uy.filter((u) => !u.baskan));
+      h += `<section class="container section past-term"><p class="eyebrow">${T.arsiv} · ${dash(esc(d.donem))}</p><h2 class="section-title">${esc(x(d, 'etiket') || dash(d.donem) + ' ' + T.kurul)}</h2>${x(d, 'not') ? `<p class="past-note">${esc(x(d, 'not'))}</p>` : ''}<div class="team team-past">${sirali.map((u, i) => kart(u, i, false)).join('')}</div></section>`;
+    }
+    kutu.innerHTML = h;
+  }
+  ciz();
 }
