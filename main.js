@@ -614,8 +614,15 @@ async function yonetimSayfasi() {
       if (b) h += `<section class="band-bej"><div class="hali-serit" aria-hidden="true"></div><div class="container pres">${foto(b, 1, 'pres-photo')}<div class="pres-text"><p class="eyebrow">${T.baskan}</p><h2>${esc(x(b, 'ad'))}</h2>${x(b, 'okul') ? `<p class="pres-uni">${esc(x(b, 'okul'))}</p>` : ''}${x(b, 'bolum') ? `<p class="pres-dept">${esc(x(b, 'bolum'))}</p>` : ''}${x(b, 'memleket') ? `<p class="member-home">${ev}${esc(x(b, 'memleket'))}</p>` : ''}${baglantilar(b)}</div></div><div class="hali-serit" aria-hidden="true"></div></section>`;
       h += `<section class="container section"><p class="eyebrow">${T.ekip}</p><h2 class="section-title">${T.uyeler}</h2><div class="team">${digerleri.map((u, i) => kart(u, i, true)).join('')}</div></section>`;
     } else {
-      const sirali = uy.filter((u) => u.baskan).concat(uy.filter((u) => !u.baskan));
-      h += `<section class="container section past-term"><p class="eyebrow">${T.arsiv} · ${dash(esc(d.donem))}</p><h2 class="section-title">${esc(x(d, 'etiket') || dash(d.donem) + ' ' + T.kurul)}</h2>${x(d, 'not') ? `<p class="past-note">${esc(x(d, 'not'))}</p>` : ''}<div class="team team-past">${sirali.map((u, i) => kart(u, i, false)).join('')}</div></section>`;
+      const v = uy.find((u) => u.vitrin);
+      const kalan = uy.filter((u) => u !== v);
+      const sirali = kalan.filter((u) => u.baskan).concat(kalan.filter((u) => !u.baskan));
+      h += `<section class="container past-head"><p class="eyebrow">${T.arsiv} · ${dash(esc(d.donem))}</p><h2 class="section-title">${esc(x(d, 'etiket') || dash(d.donem) + ' ' + T.kurul)}</h2>${x(d, 'not') ? `<p class="past-note">${esc(x(d, 'not'))}</p>` : ''}</section>`;
+      if (v) {
+        const yazi = x(v, 'yazi').split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
+        h += `<section class="band-bej"><div class="hali-serit" aria-hidden="true"></div><div class="container pres pres-past">${foto(v, 1, 'pres-photo is-round')}<div class="pres-text"><p class="eyebrow">${esc(x(v, 'gorev').toLocaleUpperCase(AZ ? 'az' : 'tr'))}</p><h2>${esc(x(v, 'ad'))}</h2>${x(v, 'birim') ? `<p class="pres-uni">${esc(x(v, 'birim'))}</p>` : ''}${yazi ? `<div class="pres-yazi">${yazi}</div>` : ''}</div></div><div class="hali-serit" aria-hidden="true"></div></section>`;
+      }
+      h += `<section class="container section past-term"><div class="team team-past">${sirali.map((u, i) => kart(u, i, false)).join('')}</div></section>`;
     }
     kutu.innerHTML = h;
   }
