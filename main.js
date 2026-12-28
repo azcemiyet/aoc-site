@@ -4,7 +4,7 @@
 
 // Üye ol butonlarının gideceği Google Form.
 // Form hazır olunca linki buraya yapıştır; sitedeki tüm "Aramıza katıl" butonları değişir.
-const UYE_FORMU = 'https://forms.gle/BURAYA-UYE-FORMU-LINKI';
+const UYE_FORMU = 'https://docs.google.com/forms/d/e/1FAIpQLSewI6UjdUDgc_-CTpHLANPmobe7LqyX86wlxpCLoAAqdWIrzQ/viewform';
 
 // Dil: Azərbaycanca sayfalar /az/ klasöründe durur ve <html lang="az"> taşır.
 const AZ = document.documentElement.lang === 'az';
